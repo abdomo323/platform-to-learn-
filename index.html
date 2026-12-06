@@ -117,11 +117,25 @@ header.hero{position:relative;overflow:hidden;isolation:isolate}
 .mute{color:var(--mute);margin:4px 0}.li .ck{width:18px;text-align:center}.li .pc{color:var(--acc);font-size:12px;min-width:34px;text-align:left}.ph iframe{border-radius:14px}
 @media(max-width:640px){.mega{display:none!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mega{width:min(350px,92vw);padding:14px;grid-template-columns:1fr 1fr;gap:12px}
+.dd:hover .mega,.dd:focus-within .mega{display:grid}
+.mega>a{aspect-ratio:1;border-radius:20px;background:linear-gradient(145deg,var(--card2),var(--card));border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--txt)!important;transition:.25s}
+.mega>a b{font-size:46px;transition:.25s}.mega>a span{font-weight:800;font-size:17px}.mega>a small{color:var(--mute)}
+.mega>a:hover{transform:translateY(-5px);border-color:var(--acc);box-shadow:0 12px 28px rgba(46,196,241,.3)}.mega>a:hover b{transform:scale(1.2) rotate(-6deg)}
+.subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin:6px 0 18px}.subs.big{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tl{aspect-ratio:1.15;background:linear-gradient(150deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;color:var(--txt);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:.25s;animation:up .5s backwards;animation-delay:var(--d,0ms)}
+.subs.big .tl{aspect-ratio:1.6}.tl b{font-size:44px;transition:.25s}.tl h3{margin:0;font-size:20px}.tl p{margin:0;color:var(--mute);font-size:13px}
+.tl:hover{transform:translateY(-6px);border-color:var(--acc);box-shadow:0 14px 34px rgba(46,196,241,.25)}.tl:hover b{transform:scale(1.2) rotate(-6deg)}
+.crumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 16px;color:var(--mute)}.crumb .tab{margin:0}
+.c{position:relative}.xb,.eb{position:absolute;top:22px;width:32px;height:32px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;font-size:14px;z-index:3;background:rgba(0,0,0,.6);color:#fff;transition:.2s}
+.xb{right:22px}.eb{right:60px}.xb:hover{background:#ef4444;transform:scale(1.15) rotate(90deg)}.eb:hover{background:var(--acc);color:#04121a;transform:scale(1.15)}
+.cv.im{background-size:cover;background-position:center}
+.pop .in,.fm select{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 12px;font:inherit}.pop .in{width:100%;margin:4px 0 10px}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);text-align:center;font-size:13px}
 </style>
 </head>
 <body id="top">
-<nav><div class="wrap"><span class="logo">⚡ مركز التعلم</span><a class="l" href="#home">🏠 الرئيسية</a><div class="dd"><a class="l" href="#acc">📊 تعلم محاسبة ▾</a><div class="ddm"><a href="#acc" data-go="مبتدئ">مبادئ</a><a href="#acc" data-go="متوسط">متوسط</a><a href="#acc" data-go="متقدم">متقدم</a><a href="#acc" data-go="منصات">منصات ومواقع</a></div></div><div class="dd"><a class="l" href="#dev">💻 تعلم برمجة ▾</a><div class="ddm"><a href="#dev" data-go="HTML">HTML</a><a href="#dev" data-go="CSS">CSS</a><a href="#dev" data-go="JavaScript">JavaScript</a><a href="#dev" data-go="Node.js">Node.js</a></div></div><a class="l" href="#vid">🪐 فيديوهات</a><div class="dd"><a class="l" href="#yt">▶ كورسات يوتيوب ▾</a><div class="mega"><h5>💻 Coding</h5><div class="mg"><a href="#yt" data-yc="برمجة|الكل"><b>🧩</b>الكل</a><a href="#yt" data-yc="برمجة|HTML"><b>🌐</b>HTML</a><a href="#yt" data-yc="برمجة|CSS"><b>🎨</b>CSS</a><a href="#yt" data-yc="برمجة|JavaScript"><b>⚡</b>JavaScript</a><a href="#yt" data-yc="برمجة|Git"><b>🔀</b>Git</a></div><h5>📊 Accounting (محاسبة)</h5><div class="mg"><a href="#yt" data-yc="محاسبة|الكل"><b>📚</b>الكل</a><a href="#yt" data-yc="محاسبة|مبتدئ"><b>🌱</b>مبتدئ</a><a href="#yt" data-yc="محاسبة|متوسط"><b>📈</b>متوسط</a><a href="#yt" data-yc="محاسبة|متقدم"><b>🚀</b>متقدم</a></div></div></div><span class="sp"></span><button class="tg" id="tg" aria-label="تبديل الثيم">🌓</button></div></nav>
+<nav><div class="wrap"><span class="logo">⚡ مركز التعلم</span><a class="l" href="#home">🏠 الرئيسية</a><div class="dd"><a class="l" href="#acc">📊 تعلم محاسبة ▾</a><div class="ddm"><a href="#acc" data-go="مبتدئ">مبادئ</a><a href="#acc" data-go="متوسط">متوسط</a><a href="#acc" data-go="متقدم">متقدم</a><a href="#acc" data-go="منصات">منصات ومواقع</a></div></div><div class="dd"><a class="l" href="#dev">💻 تعلم برمجة ▾</a><div class="ddm"><a href="#dev" data-go="HTML">HTML</a><a href="#dev" data-go="CSS">CSS</a><a href="#dev" data-go="JavaScript">JavaScript</a><a href="#dev" data-go="Node.js">Node.js</a></div></div><a class="l" href="#vid">🪐 فيديوهات</a><div class="dd"><a class="l" href="#yt" data-yc="الكل|الكل">▶ كورسات يوتيوب ▾</a><div class="mega"><a href="#yt" data-yc="برمجة|الكل"><b>💻</b><span>Coding</span><small>برمجة</small></a><a href="#yt" data-yc="محاسبة|الكل"><b>📊</b><span>Accounting</span><small>محاسبة</small></a></div></div><span class="sp"></span><button class="tg" id="tg" aria-label="تبديل الثيم">🌓</button></div></nav>
 
 <header class="hero"><div class="wrap">
 <h1>كل يوم <span>حاجة جديدة</span> في المحاسبة والبرمجة</h1>
@@ -288,9 +302,9 @@ const YC=[
 {id:"git",t:"Git & GitHub – Elzero",cat:"برمجة",lv:"مبتدئ",tp:"Git",by:"Elzero Web School",p:"PLDoPjvoNmBAw4eOj58MZPakHjaO3frVMF"}
 ];
 
-st.yc=st.yc||{c:[],pl:{},d:{},name:""};st.yc.n=st.yc.n||{};st.yc.tt=st.yc.tt||{};st.yc.ok=st.yc.ok||{};st.yc.w=st.yc.w||{};st.yc.dur=st.yc.dur||{};
+st.yc=st.yc||{c:[],pl:{},d:{},name:""};st.yc.n=st.yc.n||{};st.yc.tt=st.yc.tt||{};st.yc.ok=st.yc.ok||{};st.yc.w=st.yc.w||{};st.yc.dur=st.yc.dur||{};st.yc.hid=st.yc.hid||{};st.yc.ov=st.yc.ov||{};
 const $=id=>document.getElementById(id);
-const AC=()=>[...YC,...st.yc.c];
+const AC=()=>[...YC,...st.yc.c].filter(c=>!st.yc.hid[c.id]).map(c=>Object.assign({},c,st.yc.ov[c.id]||{}));
 const cN=c=>c.L?c.L.length:(st.yc.n[c.id]||c.n||0);
 const LT=c=>c.L||Array.from({length:cN(c)},(_,i)=>(st.yc.tt[c.id]||{})[i]||"الدرس "+(i+1));
 const pid=u=>{u=(u||"").trim();try{return new URL(u).searchParams.get("list")}catch(e){return /^(PL|UU|OL|FL)[\w-]{8,}$/.test(u)?u:null}};
@@ -299,18 +313,41 @@ const prog=c=>Object.keys(st.yc.d[c.id]||{}).length;
 const cur=()=>AC().find(x=>x.id===cc);
 let cc=null,ci=0,le=0;
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2800)}
+const SUBS={"برمجة":[["HTML","🌐"],["CSS","🎨"],["JavaScript","⚡"],["Git","🔀"]],"محاسبة":[["مبتدئ","🌱"],["متوسط","📈"],["متقدم","🚀"]]};
+const CATI={"برمجة":["💻","Coding"],"محاسبة":["📊","Accounting"]};
+const subOf=c=>c.sub||(c.cat==="برمجة"?(c.tp||"أخرى"):(["مبتدئ","متوسط","متقدم"].includes(c.lv)?c.lv:"أخرى"));
+const subList=cat=>{const a=SUBS[cat].map(x=>x[0]);AC().filter(c=>c.cat===cat).forEach(c=>{const k=subOf(c);if(!a.includes(k)&&k!=="أخرى")a.push(k)});a.push("أخرى");return a};
+const cvA=(c,big,x)=>'<div class="cv'+(big?" big":"")+(c.img?" im":"")+'" style="--h:'+hue(c.id)+(c.img?";background-image:url("+c.img+")":"")+'">'+(c.img?"":"<span>"+(CATI[c.cat]||["📘"])[0]+"</span>")+(x||"")+'</div>';
+const opts=(a,v)=>a.map(k=>'<option'+(k===v?" selected":"")+'>'+esc(k)+'</option>').join("");
+function card(c,ix){const n=cN(c),k=prog(c);return '<div class="c" style="--d:'+Math.min(ix,12)*45+'ms"><button class="xb" data-del="'+esc(c.id)+'" title="حذف الكورس">✕</button><button class="eb" data-edit="'+esc(c.id)+'" title="تعديل الاسم والصورة">✏</button>'+cvA(c,0,n&&k>=n?'<i class="bd">🎓 مكتمل</i>':'')+'<div class="tags"><span class="tag">'+esc(c.cat)+'</span><span class="tag free">'+esc(subOf(c))+'</span><span class="tag">'+(n?n+" درس":"قائمة تشغيل")+'</span></div><h4>'+esc(c.t)+'</h4><p>'+esc(c.by)+' • '+(n?"التقدم "+k+"/"+n:"العدد بيتحدد أول ما تشغّله")+'</p><div class="bar" style="margin:4px 0"><i style="width:'+(n?Math.round(k/n*100):0)+'%"></i></div><div class="row"><button class="pbtn" data-pop="'+esc(c.id)+'">'+(k?"كمّل":"ابدأ")+' ▶</button></div></div>'}
 function yH(){
- const ypp=$("yp");if(ypp)ypp.innerHTML="";rdy=false;playing=null;const el=$("yh");$("yv").hidden=true;el.hidden=false;
- const cf=st.f.yc||"الكل",lf=st.f.ycl||"الكل";
- const chips=(a,v,k)=>a.map(x=>`<button class="tab ${x===v?"on":""}" data-${k}="${x}">${x}</button>`).join("");
- const list=AC().filter(c=>(cf==="الكل"||c.cat===cf)&&(lf==="الكل"||c.lv===lf||c.tp===lf));
- el.innerHTML=`<div class="tabs">${chips(["الكل","محاسبة","برمجة"],cf,"yf")}</div><div class="tabs">${chips(["الكل","مبتدئ","متوسط","متقدم"],lf,"yl")}</div><div class="grid">`+
- (list.length?list.map((c,ix)=>{const n=cN(c),k=prog(c);return `<div class="c" style="--d:${Math.min(ix,12)*45}ms"><div class="cv" style="--h:${hue(c.id)}"><span>${c.cat==="محاسبة"?"📊":"💻"}</span>${n&&k>=n?'<i class="bd">🎓 مكتمل</i>':''}</div><div class="tags"><span class="tag">${esc(c.cat)}</span>${c.lv?`<span class="tag free">${esc(c.lv)}</span>`:""}<span class="tag">${n?n+" درس":"قائمة تشغيل"}</span></div><h4>${esc(c.t)}</h4><p>${esc(c.by)} • ${n?"التقدم "+k+"/"+n:"العدد بيتحدد أول ما تشغّله"}</p><div class="bar" style="margin:4px 0"><i style="width:${n?Math.round(k/n*100):0}%"></i></div><div class="row"><button class="pbtn" data-pop="${esc(c.id)}">${k?"كمّل":"ابدأ"} ▶</button></div></div>`}).join(""):'<p class="mute">مفيش كورسات بالفلتر ده لسه. جرّب فلتر تاني أو أضف كورس من تحت.</p>')+
- `</div><div class="note"><b>➕ أضف أي كورس من يوتيوب</b><div class="fm"><input id="nt" placeholder="اسم الكورس"><input id="nl" placeholder="لينك قائمة التشغيل"><input id="nn" type="number" min="1" placeholder="عدد الدروس (اختياري)"><button class="pbtn" id="na">أضف</button></div><span id="nm"></span></div>`;
- $("na").onclick=()=>{const t=$("nt").value.trim(),p=pid($("nl").value),n=parseInt($("nn").value)||0;if(!t||!p){$("nm").textContent="اكتب الاسم ولينك قائمة تشغيل صحيح (فيه list=)";return}st.yc.c.push({id:"c"+Date.now(),t:t,cat:st.f.yc==="برمجة"?"برمجة":"محاسبة",lv:"مضاف",by:"YouTube",n:n,p:p});save();toast("✅ اتضاف الكورس");yH()};
-}
+ const ypp=$("yp");if(ypp)ypp.innerHTML="";rdy=false;playing=null;
+ const el=$("yh");$("yv").hidden=true;el.hidden=false;
+ let cf=st.f.yc||"الكل",sf=st.f.ycl||"الكل";if(!CATI[cf])cf="الكل";
+ const all=cf==="الكل"?[]:AC().filter(c=>c.cat===cf),subs=cf==="الكل"?[]:subList(cf);
+ if(sf!=="الكل"&&sf!=="*"&&!subs.includes(sf))sf="الكل";
+ const ic=k=>((SUBS[cf]||[]).find(x=>x[0]===k)||["","📁"])[1];
+ let h=cf==="الكل"?"":'<div class="crumb"><button class="tab" data-yc="الكل|الكل">الكورسات</button><span>›</span><button class="tab '+(sf==="الكل"?"on":"")+'" data-yc="'+cf+'|الكل">'+CATI[cf][0]+" "+CATI[cf][1]+'</button>'+(sf!=="الكل"?'<span>›</span><button class="tab on">'+(sf==="*"?"الكل":esc(sf))+'</button>':"")+'</div>';
+ if(cf==="الكل")h+='<div class="subs big">'+["برمجة","محاسبة"].map((k,i)=>'<button class="tl" style="--d:'+i*80+'ms" data-yc="'+k+'|الكل"><b>'+CATI[k][0]+'</b><h3>'+CATI[k][1]+'</h3><p>'+AC().filter(c=>c.cat===k).length+' كورس</p></button>').join("")+'</div>';
+ else if(sf==="الكل")h+='<div class="subs">'+subs.map((k,i)=>'<button class="tl" style="--d:'+i*60+'ms" data-yc="'+cf+'|'+esc(k)+'"><b>'+ic(k)+'</b><h3>'+esc(k)+'</h3><p>'+all.filter(c=>subOf(c)===k).length+' كورس</p></button>').join("")+'<button class="tl" style="--d:'+subs.length*60+'ms" data-yc="'+cf+'|*"><b>📚</b><h3>عرض الكل</h3><p>'+all.length+' كورس</p></button></div>';
+ else{const L=all.filter(c=>sf==="*"||subOf(c)===sf);h+='<div class="grid">'+(L.length?L.map(card).join(""):'<p class="mute">مفيش كورسات هنا. أضف كورس من تحت.</p>')+'</div>'}
+ const hn=Object.keys(st.yc.hid).length;
+ h+='<div class="note"><b>➕ أضف كورس من يوتيوب</b><div class="fm"><input id="nt" placeholder="اسم الكورس"><input id="nl" placeholder="لينك قائمة التشغيل"><input id="nn" type="number" min="1" placeholder="عدد الدروس (اختياري)"><select id="nc"><option>برمجة</option><option>محاسبة</option></select><select id="ns"></select><button class="pbtn" id="na">أضف</button></div><span id="nm"></span></div>'+(hn?'<p><button class="tab" data-restore="1">↺ استرجاع الكورسات المحذوفة ('+hn+')</button></p>':"");
+ el.innerHTML=h;
+ const nc=$("nc"),ns=$("ns");nc.value=cf!=="الكل"?cf:"برمجة";const fs=()=>{ns.innerHTML=opts(subList(nc.value),sf!=="الكل"&&sf!=="*"?sf:"")};fs();nc.onchange=fs;
+ $("na").onclick=()=>{const t=$("nt").value.trim(),p=pid($("nl").value),n=parseInt($("nn").value)||0;if(!t||!p){$("nm").textContent="اكتب الاسم ولينك قائمة تشغيل صحيح (فيه list=)";return}st.yc.c.push({id:"c"+Date.now(),t:t,cat:nc.value,sub:ns.value,by:"YouTube",n:n,p:p});save();toast("✅ اتضاف الكورس");st.f.yc=nc.value;st.f.ycl=ns.value;yH()}}
 function pop(id){const c=AC().find(x=>x.id===id),n=cN(c),k=prog(c),has=c.p||st.yc.pl[id];
- $("pmb").innerHTML=`<div class="cv big" style="--h:${hue(id)}"><span>${c.cat==="محاسبة"?"📊":"💻"}</span></div><div class="tags"><span class="tag">${esc(c.cat)}</span>${c.lv?`<span class="tag free">${esc(c.lv)}</span>`:""}<span class="tag">يشتغل جوا الموقع</span></div><h3>${esc(c.t)}</h3><p class="mute">${esc(c.by)}</p><div class="bar"><i style="width:${n?Math.round(k/n*100):0}%"></i></div><p class="mute">${n?"التقدم "+k+" من "+n+" درس":"عدد الدروس هيتحدد تلقائي أول ما الكورس يشتغل."} ${has?"":"محتاج تلصق لينك قايمة التشغيل مرة واحدة."} وفي الآخر بتاخد شهادة.</p><div class="fm"><button class="pbtn" data-oc="${esc(id)}">▶ ${k?"كمّل الكورس":"ابدأ الكورس"}</button><button class="mx" data-cl="pm">إغلاق</button></div>`;$("pm").hidden=false}
+ $("pmb").innerHTML=cvA(c,1)+'<div class="tags"><span class="tag">'+esc(c.cat)+'</span><span class="tag free">'+esc(subOf(c))+'</span><span class="tag">يشتغل جوا الموقع</span></div><h3>'+esc(c.t)+'</h3><p class="mute">'+esc(c.by)+'</p><div class="bar"><i style="width:'+(n?Math.round(k/n*100):0)+'%"></i></div><p class="mute">'+(n?"التقدم "+k+" من "+n+" درس":"عدد الدروس هيتحدد تلقائي أول ما الكورس يشتغل.")+' '+(has?"":"محتاج تلصق لينك قايمة التشغيل مرة واحدة.")+' الدرس بيتسجّل بعد مشاهدة 70% منه، وفي الآخر بتاخد شهادة.</p><div class="fm"><button class="pbtn" data-oc="'+esc(id)+'">▶ '+(k?"كمّل الكورس":"ابدأ الكورس")+'</button><button class="mx" data-cl="pm">إغلاق</button></div>';$("pm").hidden=false}
+function askDel(id){const c=AC().find(x=>x.id===id);$("pmb").innerHTML='<h3>🗑 حذف الكورس</h3><p class="mute">هتحذف «'+esc(c.t)+'» مع كل تقدمك فيه. تقدر ترجّعه بعدين من زرار الاسترجاع، لكن التقدم مش هيرجع.</p><div class="fm"><button class="pbtn" style="background:#ef4444;color:#fff" data-delok="'+esc(id)+'">أيوه، احذف</button><button class="mx" data-cl="pm">لأ</button></div>';$("pm").hidden=false}
+function wipe(id){["d","w","dur","n","tt","ok","pl"].forEach(k=>{if(st.yc[k])delete st.yc[k][id]});delete st.yc.ov[id];const ix=st.yc.c.findIndex(x=>x.id===id);if(ix>=0)st.yc.c.splice(ix,1);else st.yc.hid[id]=1;save()}
+let eid=null,eimg;
+function prevE(){const c=AC().find(x=>x.id===eid),im=eimg===undefined?c.img:eimg,p=$("eprev");p.className="cv big"+(im?" im":"");p.style.backgroundImage=im?"url("+im+")":"";p.innerHTML=im?"":"<span>"+(CATI[$("ecat").value]||["📘"])[0]+"</span>"}
+function edit(id){const c=AC().find(x=>x.id===id);eid=id;eimg=undefined;
+ $("pmb").innerHTML='<h3>✏ تعديل الكورس</h3><label class="mute">الاسم</label><input class="in" id="enm" value="'+esc(c.t)+'"><div class="fm"><div><label class="mute">القسم</label><br><select id="ecat">'+opts(["برمجة","محاسبة"],c.cat)+'</select></div><div><label class="mute">التصنيف</label><br><select id="esub"></select></div></div><label class="mute">صورة الكورس</label><div id="eprev" class="cv big"></div><div class="fm"><label class="pbtn" style="display:inline-block;cursor:pointer">📷 اختار صورة<input type="file" id="efile" accept="image/*" hidden></label><button class="mx" id="erm" style="background:#ef4444;color:#fff">🗑 شيل الصورة</button></div><div class="fm"><button class="pbtn" id="esave">💾 حفظ</button><button class="mx" data-cl="pm">إلغاء</button></div>';
+ const fs=()=>{$("esub").innerHTML=opts(subList($("ecat").value),$("ecat").value===c.cat?subOf(c):"")};fs();$("ecat").onchange=()=>{fs();prevE()};prevE();$("pm").hidden=false}
+function saveE(){const ov=st.yc.ov[eid]=st.yc.ov[eid]||{},nm=$("enm").value.trim();if(nm)ov.t=nm;ov.cat=$("ecat").value;ov.sub=$("esub").value;if(eimg!==undefined){if(eimg)ov.img=eimg;else ov.img=""}save();$("pm").hidden=true;toast("💾 اتحفظ التعديل");yH()}
+function readImg(f,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const w=640,h=360,cv=document.createElement("canvas");cv.width=w;cv.height=h;const x=cv.getContext("2d"),sc=Math.max(w/im.width,h/im.height),dw=im.width*sc,dh=im.height*sc;x.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh);cb(cv.toDataURL("image/jpeg",.8))};im.src=r.result};r.readAsDataURL(f)}
+document.addEventListener("change",ev=>{const t=ev.target;if(t.id==="efile"&&t.files[0])readImg(t.files[0],u=>{eimg=u;prevE()})});
 const TH=.7;
 let pend=-1,rdy=false,playing=null,tgt=-1,tgtT=0,pst=-1,lastT=-1,lastIdx=-1,lastUi=0;
 const wOf=(id,i)=>(st.yc.w[id]||{})[i]||0,dOf=(id,i)=>(st.yc.dur[id]||{})[i]||0;
@@ -361,6 +398,12 @@ document.getElementById("cx").onclick=()=>{document.getElementById("cm").hidden=
 document.addEventListener("click",ev=>{const t=ev.target;let a;
  if(t.classList&&t.classList.contains("ov")&&t.id!=="cel"){t.hidden=true;return}
  if(a=t.closest("[data-cl]"))$(a.dataset.cl).hidden=true;
+ else if(a=t.closest("[data-del]"))askDel(a.dataset.del);
+ else if(a=t.closest("[data-delok]")){wipe(a.dataset.delok);$("pm").hidden=true;toast("🗑 اتحذف الكورس");yH()}
+ else if(a=t.closest("[data-edit]"))edit(a.dataset.edit);
+ else if(t.id==="erm"){eimg="";prevE()}
+ else if(t.id==="esave")saveE();
+ else if(t.closest("[data-restore]")){st.yc.hid={};save();yH()}
  else if(a=t.closest("[data-pop]"))pop(a.dataset.pop);
  else if(a=t.closest("[data-oc]")){cc=a.dataset.oc;const c=cur(),d=st.yc.d[cc]||{},n=cN(c);let i=0;while(d[i]&&(!n||i<n-1))i++;ci=i;$("pm").hidden=true;(c.p||st.yc.pl[cc])?yP(ci):yV();window.scrollTo(0,0)}
  else if(a=t.closest("[data-yf]")){st.f.yc=a.dataset.yf;save();yH()}
