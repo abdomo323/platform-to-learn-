@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js">
 <title>ABDO ACADEMY | محاسبة وبرمجة</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <script>
@@ -325,13 +331,13 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);text-al
 <div class="lg-brand"><i>A</i>ABDO ACADEMY</div>
 <h2>أهلاً بيك من تاني</h2>
 <p class="sub">سجّل دخولك عشان تقدمك وصور كورساتك تتحفظ وتظهر على كل أجهزتك.</p>
-<form id="authf" autocomplete="on">
+<form id="authf" autocomplete="on" onsubmit="return false">
 <div class="fld"><label for="au">الإيميل</label><input class="in" id="au" name="username" type="text" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr" placeholder="name@gmail.com"></div>
 <div class="fld"><label for="ap">كلمة المرور</label><input class="in" id="ap" name="password" type="password" autocomplete="current-password" dir="ltr" placeholder="••••••••"><button type="button" class="eye" id="aeye" aria-label="إظهار كلمة المرور">👁</button></div>
-<button type="button" class="fg" id="afg">نسيت كلمة المرور؟</button>
+<button type="button" class="fg" id="afg" disabled>نسيت كلمة المرور؟</button>
 <p id="aerr" role="alert"></p>
-<button class="go" id="alog" type="submit">دخول</button>
-<div class="alt"><div class="dv">أو</div><button class="sg" id="asign" type="button" hidden>إنشاء حساب جديد</button></div>
+<button class="go" id="alog" type="submit" disabled>دخول</button>
+<div class="alt"><div class="dv">أو</div><button class="sg" id="asign" type="button" hidden disabled>إنشاء حساب جديد</button></div>
 </form><p id="astat"></p>
 </div>
 <div class="lg-v" aria-hidden="true">
@@ -343,7 +349,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);text-al
 <div class="lg-cap"><i>A</i><div>ABDO ACADEMY<small>محاسبة وبرمجة</small></div></div>
 </div>
 </div></div>
-<script>(function(){var e=document.getElementById("aeye"),p=document.getElementById("ap");if(!e||!p)return;e.onclick=function(){var h=p.type==="password";p.type=h?"text":"password";e.textContent=h?"🙈":"👁";e.setAttribute("aria-label",h?"إخفاء كلمة المرور":"إظهار كلمة المرور")}})();</script>
+<script>(function(){if(document.documentElement.classList.contains("gate")){var a=document.getElementById("auth");if(a)a.hidden=false}var e=document.getElementById("aeye"),p=document.getElementById("ap");if(!e||!p)return;e.onclick=function(){var h=p.type==="password";p.type=h?"text":"password";e.textContent=h?"🙈":"👁";e.setAttribute("aria-label",h?"إخفاء كلمة المرور":"إظهار كلمة المرور")}})();</script>
 <div id="toast"></div>
 <div class="cm" id="cm" hidden><div><img id="ci" alt="شهادة"><br><a class="go" id="cd" download="certificate.png">⬇ تحميل الشهادة</a> &nbsp; <button class="mx" id="cx">✕ إغلاق</button></div></div>
 
@@ -662,10 +668,12 @@ const busy=(b,t)=>{logB.disabled=b;sigB.disabled=b;g("afg").disabled=b;stEl.text
 const EM={"auth/invalid-credential":"الإيميل أو كلمة المرور غلط. لو لسه معندكش حساب اضغط إنشاء حساب جديد","auth/wrong-password":"كلمة المرور غلط","auth/user-not-found":"الإيميل ده مش مسجّل عندنا","auth/invalid-email":"الإيميل مش مكتوب صح، راجعه","auth/email-already-in-use":"الإيميل ده مسجّل قبل كده، سجّل دخول أو اضغط نسيت كلمة المرور","auth/weak-password":"كلمة المرور لازم تكون 6 حروف أو أرقام على الأقل","auth/too-many-requests":"محاولات كتير، استنى شوية وجرّب تاني","auth/network-request-failed":"مفيش اتصال بالنت، جرّب تاني","auth/operation-not-allowed":"فعّل Email/Password من Authentication في Firebase","permission-denied":"مفيش صلاحية: راجع Firestore Rules في Firebase"};
 const msg=e=>EM[e&&e.code]||("حصلت مشكلة: "+((e&&(e.code||e.message))||e));
 const B="https://www.gstatic.com/firebasejs/10.14.1/";
-let A,AU,FS;
+let A,AU,FS,db;
+const fsImp=import(B+"firebase-firestore.js");fsImp.catch(()=>{});
 busy(true,"⏳ جاري التحميل…");
-try{[A,AU,FS]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")])}catch(e){busy(false);showErr("مش قادر أحمّل Firebase. اتأكد من النت وحدّث الصفحة.");return}
-const app=A.initializeApp(C),auth=AU.initializeAuth(app,{persistence:AU.browserSessionPersistence}),db=FS.getFirestore(app);
+try{[A,AU]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js")])}catch(e){busy(false);showErr("مش قادر أحمّل Firebase. اتأكد من النت وحدّث الصفحة.");return}
+const app=A.initializeApp(C),auth=AU.initializeAuth(app,{persistence:AU.browserSessionPersistence});
+const fsReady=fsImp.then(m=>{FS=m;db=FS.getFirestore(app)});fsReady.catch(()=>{});
 const em=u=>u.includes("@")?u:u+"@abdo-academy.app";
 const isMail=u=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(u);
 const okName=u=>/^[a-z0-9._-]{2,30}$/.test(u)||isMail(u);
@@ -710,7 +718,9 @@ window.onSave=()=>{if(!user)return;dirty=true;setSync("⏳");if(!tmr)tmr=setTime
 window.flushNow=()=>{if(user&&dirty)flush()};
 async function loadAll(first){
  SK="lh1_"+user.uid;
- const snap=await FS.getDoc(FS.doc(db,"users",user.uid));
+ await fsReady;
+ const pSnap=FS.getDoc(FS.doc(db,"users",user.uid)),pImgs=FS.getDocs(FS.collection(db,"users",user.uid,"imgs"));pImgs.catch(()=>{});
+ const snap=await pSnap;
  let data=null,upload=false;
  if(snap.exists())data=snap.data();
  else{
@@ -721,7 +731,7 @@ async function loadAll(first){
   }catch(e){}
   upload=true;
  }
- const isnap=await FS.getDocs(FS.collection(db,"users",user.uid,"imgs"));
+ const isnap=await pImgs;
  const imgs={};isnap.forEach(d=>{imgs[d.id]=(d.data()||{}).data});
  if(first&&data){try{const own=JSON.parse(localStorage.getItem(SK)||"null");if(own&&mergeLocal(data,own))upload=true}catch(e){}}
  adoptState(data);
