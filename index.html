@@ -224,6 +224,12 @@ button,a,.tab{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
  .mh{font-size:14px}
 }
 /* ===== تسجيل الدخول ===== */
+.bd.cur{background:var(--acc);color:#04121a;font-weight:700;animation:cp 1.8s ease-in-out infinite}
+.ipc{background:var(--acc);color:#04121a;border-radius:999px;padding:0 8px;font-size:12px;font-weight:700;margin-inline-start:4px}
+.tab.on .ipc{background:#04121a;color:var(--acc)}
+@keyframes cp{0%,100%{box-shadow:0 0 0 0 rgba(46,196,241,.55)}50%{box-shadow:0 0 0 7px rgba(46,196,241,0)}}
+@media(prefers-reduced-motion:reduce){.bd.cur{animation:none}}
+.fm [hidden]{display:none!important}
 /* ===== شاشة الدخول الجديدة ===== */
 .authv{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;overflow:auto;background:radial-gradient(800px 420px at 80% -10%,rgba(46,196,241,.18),transparent),radial-gradient(600px 400px at 0% 110%,rgba(46,196,241,.10),transparent),var(--bg)}
 .lg{width:min(960px,100%);display:grid;grid-template-columns:1fr 1.05fr;background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.35),0 0 60px rgba(46,196,241,.08);animation:lgin .6s cubic-bezier(.2,.9,.3,1) both}
@@ -500,46 +506,56 @@ const LT=c=>c.L||Array.from({length:cN(c)},(_,i)=>(st.yc.tt[c.id]||{})[i]||"ال
 const pid=u=>{u=(u||"").trim();try{return new URL(u).searchParams.get("list")}catch(e){return /^(PL|UU|OL|FL)[\w-]{8,}$/.test(u)?u:null}};
 const hue=id=>{let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))%360;return h};
 const prog=c=>Object.keys(st.yc.d[c.id]||{}).length;
+const began=c=>prog(c)>0||Object.values(st.yc.w[c.id]||{}).some(v=>v>3);
+const studying=c=>{const n=cN(c);return began(c)&&!(n&&prog(c)>=n)};
 const cur=()=>AC().find(x=>x.id===cc);
 let cc=null,ci=0,le=0;
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2800)}
 const SUBS={"برمجة":[["HTML","🌐"],["CSS","🎨"],["JavaScript","⚡"],["Git","🔀"]],"محاسبة":[["مبتدئ","🌱"],["متوسط","📈"],["متقدم","🚀"]]};
 const CATI={"برمجة":["💻","Coding"],"محاسبة":["📊","Accounting"]};
+const catList=()=>{const a=Object.keys(CATI);AC().forEach(c=>{if(c.cat&&!a.includes(c.cat))a.push(c.cat)});return a};
+const catIcon=k=>(CATI[k]||[(st.yc.cats||{})[k]||"📘"])[0];
+const catName=k=>(CATI[k]||[0,k])[1];
+const clean=v=>(v||"").replace(/[|"'<>&]/g,"").trim().slice(0,24);
+const resolveCat=(s,n,i)=>{let v=$(s).value;if(v==="__new"){v=clean($(n).value);if(!v)return null;const ic=($(i).value||"").trim().slice(0,6);if(ic&&!CATI[v]){st.yc.cats=st.yc.cats||{};st.yc.cats[v]=ic}}return v};
+const resolveSub=(s,n)=>{let v=$(s).value;if(v==="__new")v=clean($(n).value)||"أخرى";return v};
 const subOf=c=>c.sub||(c.cat==="برمجة"?(c.tp||"أخرى"):(["مبتدئ","متوسط","متقدم"].includes(c.lv)?c.lv:"أخرى"));
-const subList=cat=>{const a=SUBS[cat].map(x=>x[0]);AC().filter(c=>c.cat===cat).forEach(c=>{const k=subOf(c);if(!a.includes(k)&&k!=="أخرى")a.push(k)});a.push("أخرى");return a};
+const subList=cat=>{const a=(SUBS[cat]||[]).map(x=>x[0]);AC().filter(c=>c.cat===cat).forEach(c=>{const k=subOf(c);if(!a.includes(k)&&k!=="أخرى")a.push(k)});a.push("أخرى");return a};
 const iu=u=>/^data:/.test(u)?u:encodeURI(u).replace(/['"()]/g,ch=>"%"+ch.charCodeAt(0).toString(16));
-const cvA=(c,big,x)=>'<div class="cv'+(big?" big":"")+(c.img?" im":"")+'" style="--h:'+hue(c.id)+(c.img?";background-image:url('"+iu(c.img)+"')":"")+'">'+(c.img?"":"<span>"+(CATI[c.cat]||["📘"])[0]+"</span>")+(c.img===""?"":(c.img?"":'<img class="ci" src="images/'+encodeURIComponent(c.id)+'.jpg" alt="" loading="lazy" onerror="this.remove()">'))+(x||"")+'</div>';
+const cvA=(c,big,x)=>'<div class="cv'+(big?" big":"")+(c.img?" im":"")+'" style="--h:'+hue(c.id)+(c.img?";background-image:url('"+iu(c.img)+"')":"")+'">'+(c.img?"":"<span>"+catIcon(c.cat)+"</span>")+(c.img===""?"":(c.img?"":'<img class="ci" src="images/'+encodeURIComponent(c.id)+'.jpg" alt="" loading="lazy" onerror="this.remove()">'))+(x||"")+'</div>';
 const opts=(a,v)=>a.map(k=>'<option'+(k===v?" selected":"")+'>'+esc(k)+'</option>').join("");
-function card(c,ix){const n=cN(c),k=prog(c);return '<div class="c" style="--d:'+Math.min(ix,12)*45+'ms"><button class="xb" data-del="'+esc(c.id)+'" title="حذف الكورس">✕</button><button class="eb" data-edit="'+esc(c.id)+'" title="تعديل الاسم والصورة">✏</button>'+cvA(c,0,n&&k>=n?'<i class="bd">🎓 مكتمل</i>':'')+'<div class="tags"><span class="tag">'+esc(c.cat)+'</span><span class="tag free">'+esc(subOf(c))+'</span><span class="tag">'+(n?n+" درس":"قائمة تشغيل")+'</span></div><h4>'+esc(c.t)+'</h4><p>'+esc(c.by)+' • '+(n?"التقدم "+k+"/"+n:"العدد بيتحدد أول ما تشغّله")+'</p><div class="bar" style="margin:4px 0"><i style="width:'+(n?Math.round(k/n*100):0)+'%"></i></div><div class="row"><button class="pbtn" data-pop="'+esc(c.id)+'">'+(k?"كمّل":"ابدأ")+' ▶</button></div></div>'}
+function card(c,ix){const n=cN(c),k=prog(c);return '<div class="c" style="--d:'+Math.min(ix,12)*45+'ms"><button class="xb" data-del="'+esc(c.id)+'" title="حذف الكورس">✕</button><button class="eb" data-edit="'+esc(c.id)+'" title="تعديل الاسم والصورة">✏</button>'+cvA(c,0,n&&k>=n?'<i class="bd">🎓 مكتمل</i>':studying(c)?'<i class="bd cur">📖 جاري الدراسة</i>':'')+'<div class="tags"><span class="tag">'+esc(c.cat)+'</span><span class="tag free">'+esc(subOf(c))+'</span><span class="tag">'+(n?n+" درس":"قائمة تشغيل")+'</span></div><h4>'+esc(c.t)+'</h4><p>'+esc(c.by)+' • '+(n?"التقدم "+k+"/"+n:"العدد بيتحدد أول ما تشغّله")+'</p><div class="bar" style="margin:4px 0"><i style="width:'+(n?Math.round(k/n*100):0)+'%"></i></div><div class="row"><button class="pbtn" data-pop="'+esc(c.id)+'">'+(began(c)?"تابع الدراسة":"ابدأ")+' ▶</button></div></div>'}
 function yH(){
  const ypp=$("yp");if(ypp)ypp.innerHTML="";rdy=false;playing=null;
  const el=$("yh");$("yv").hidden=true;el.hidden=false;
- let cf=st.f.yc||"الكل",sf=st.f.ycl||"الكل";if(!CATI[cf])cf="الكل";
- const all=cf==="الكل"?AC():AC().filter(c=>c.cat===cf),subs=cf==="الكل"?[]:subList(cf);
+ let cf=st.f.yc||"الكل",sf=st.f.ycl||"الكل";if(cf!=="__cur"&&!catList().includes(cf))cf="الكل";
+ const all=cf==="الكل"?AC():cf==="__cur"?AC().filter(studying):AC().filter(c=>c.cat===cf),subs=cf==="الكل"||cf==="__cur"?[]:subList(cf);
  if(sf!=="الكل"&&sf!=="*"&&!subs.includes(sf))sf="الكل";
  const ic=k=>((SUBS[cf]||[]).find(x=>x[0]===k)||["","📁"])[1];
+  const curTab='<button class="tab sm '+(cf==="__cur"?"on":"")+'" data-yc="__cur|الكل">📖 جاري الدراسة <span class="ipc">'+AC().filter(studying).length+'</span></button>';
+  const ip=k=>{const n=AC().filter(c=>(k==="الكل"||c.cat===k)&&studying(c)).length;return n?' <span class="ipc">📖 '+n+"</span>":""};
  if(sf==="*")sf="الكل";
  let h="";
-  {const L=all.filter(c=>sf==="الكل"||subOf(c)===sf);
-   h+='<div class="tabs fl"><button class="tab sm '+(cf==="الكل"?"on":"")+'" data-yc="الكل|الكل">📚 الكل ('+AC().length+')</button>'+Object.keys(CATI).map(k=>'<button class="tab sm '+(cf===k?"on":"")+'" data-yc="'+k+'|الكل">'+CATI[k][0]+' '+CATI[k][1]+'</button>').join("")+'</div>'+(cf==="الكل"?"":'<div class="tabs fl"><button class="tab sm '+(sf==="الكل"?"on":"")+'" data-yc="'+cf+'|الكل">الكل ('+all.length+')</button>'+subs.map(k=>'<button class="tab sm '+(sf===k?"on":"")+'" data-yc="'+cf+'|'+esc(k)+'">'+ic(k)+' '+esc(k)+'</button>').join("")+'</div>')+'<div class="grid">'+(L.length?L.map(card).join(""):'<p class="mute">مفيش كورسات هنا. أضف كورس من تحت.</p>')+'</div>'}
+  {const L=all.filter(c=>sf==="الكل"||subOf(c)===sf).sort((a,b)=>studying(b)-studying(a));
+   h+='<div class="tabs fl"><button class="tab sm '+(cf==="الكل"?"on":"")+'" data-yc="الكل|الكل">📚 الكل ('+AC().length+')'+ip("الكل")+'</button>'+curTab+catList().map(k=>'<button class="tab sm '+(cf===k?"on":"")+'" data-yc="'+esc(k)+'|الكل">'+catIcon(k)+' '+esc(catName(k))+ip(k)+'</button>').join("")+'</div>'+(cf==="الكل"||cf==="__cur"?"":'<div class="tabs fl"><button class="tab sm '+(sf==="الكل"?"on":"")+'" data-yc="'+esc(cf)+'|الكل">الكل ('+all.length+')</button>'+subs.map(k=>'<button class="tab sm '+(sf===k?"on":"")+'" data-yc="'+esc(cf)+'|'+esc(k)+'">'+ic(k)+' '+esc(k)+'</button>').join("")+'</div>')+'<div class="grid">'+(L.length?L.map(card).join(""):'<p class="mute">'+(cf==="__cur"?"لسه ما بدأتش أي كورس. شغّل أي درس وهيظهر هنا 📖":"مفيش كورسات هنا. أضف كورس من تحت.")+'</p>')+'</div>'}
  const hn=Object.keys(st.yc.hid).length;
- h+='<div class="note"><b>➕ أضف كورس من يوتيوب</b><div class="fm"><input id="nt" placeholder="اسم الكورس"><input id="nl" placeholder="لينك قائمة التشغيل"><input id="nn" type="number" min="1" placeholder="عدد الدروس (اختياري)"><select id="nc"><option>برمجة</option><option>محاسبة</option></select><select id="ns"></select><button class="pbtn" id="na">أضف</button></div><span id="nm"></span></div>'+(hn?'<p><button class="tab" data-restore="1">↺ استرجاع الكورسات المحذوفة ('+hn+')</button></p>':"");
+ h+='<div class="note"><b>➕ أضف كورس من يوتيوب</b><div class="fm"><input id="nt" placeholder="اسم الكورس"><input id="nl" placeholder="لينك قائمة التشغيل"><input id="nn" type="number" min="1" placeholder="عدد الدروس (اختياري)"><select id="nc">'+opts(catList())+'<option value="__new">➕ تصنيف جديد…</option></select><input id="ncn" placeholder="اسم التصنيف (مثلًا: ديني، طيران)" maxlength="24" hidden><input id="nci" placeholder="أيقونة 🙂" maxlength="6" style="max-width:100px" hidden><select id="ns"></select><input id="nsn" placeholder="اسم التصنيف الفرعي" maxlength="24" hidden><button class="pbtn" id="na">أضف</button></div><span id="nm"></span></div>'+(hn?'<p><button class="tab" data-restore="1">↺ استرجاع الكورسات المحذوفة ('+hn+')</button></p>':"");
  const di=AC().filter(c=>c.img&&/^data:/.test(c.img));
  if(di.length&&!window.CLOUD)h+='<div class="note"><b>📱 صور الكورسات على الموبايل</b><p class="mute" style="margin:4px 0 8px">الصور اللي رفعتها محفوظة على الجهاز ده بس. نزّلها كلها وارفعها في فولدر <b>images</b> على GitHub (بنفس الأسماء) وهتظهر على الموبايل واللابتوب.</p><button class="pbtn" id="expi">⬇ نزّل كل الصور ('+di.length+')</button></div>';
  el.innerHTML=h;
  const eb=$("expi");if(eb)eb.onclick=()=>{di.forEach((c,i)=>setTimeout(()=>{const a=document.createElement("a");a.href=c.img;a.download=c.id+".jpg";document.body.appendChild(a);a.click();a.remove()},i*500))};
- const nc=$("nc"),ns=$("ns");nc.value=cf!=="الكل"?cf:"برمجة";const fs=()=>{ns.innerHTML=opts(subList(nc.value),sf!=="الكل"&&sf!=="*"?sf:"")};fs();nc.onchange=fs;
- $("na").onclick=()=>{const t=$("nt").value.trim(),p=pid($("nl").value),n=parseInt($("nn").value)||0;if(!t||!p){$("nm").textContent="اكتب الاسم ولينك قائمة تشغيل صحيح (فيه list=)";return}st.yc.c.push({id:"c"+Date.now(),t:t,cat:nc.value,sub:ns.value,by:"YouTube",n:n,p:p});save();toast("✅ اتضاف الكورس");st.f.yc=nc.value;st.f.ycl=ns.value;yH()}}
+ const nc=$("nc"),ns=$("ns");nc.value=cf!=="الكل"&&cf!=="__cur"?cf:"برمجة";const fs=()=>{const nw=nc.value==="__new";$("ncn").hidden=!nw;$("nci").hidden=!nw;ns.innerHTML=opts(subList(nc.value),sf!=="الكل"&&sf!=="*"&&!nw?sf:"")+'<option value="__new">➕ تصنيف فرعي جديد…</option>';$("nsn").hidden=ns.value!=="__new"};fs();nc.onchange=fs;ns.onchange=()=>{$("nsn").hidden=ns.value!=="__new"};
+ $("na").onclick=()=>{const t=$("nt").value.trim(),p=pid($("nl").value),n=parseInt($("nn").value)||0;if(!t||!p){$("nm").textContent="اكتب الاسم ولينك قائمة تشغيل صحيح (فيه list=)";return}const cat=resolveCat("nc","ncn","nci");if(!cat){$("nm").textContent="اكتب اسم التصنيف الجديد";return}const sub=resolveSub("ns","nsn");st.yc.c.push({id:"c"+Date.now(),t:t,cat:cat,sub:sub,by:"YouTube",n:n,p:p});save();toast("✅ اتضاف الكورس");st.f.yc=cat;st.f.ycl=sub;yH()}}
 function pop(id){const c=AC().find(x=>x.id===id),n=cN(c),k=prog(c),has=c.p||st.yc.pl[id];
- $("pmb").innerHTML=cvA(c,1)+'<div class="tags"><span class="tag">'+esc(c.cat)+'</span><span class="tag free">'+esc(subOf(c))+'</span><span class="tag">يشتغل جوا الموقع</span></div><h3>'+esc(c.t)+'</h3><p class="mute">'+esc(c.by)+'</p><div class="bar"><i style="width:'+(n?Math.round(k/n*100):0)+'%"></i></div><p class="mute">'+(n?"التقدم "+k+" من "+n+" درس":"عدد الدروس هيتحدد تلقائي أول ما الكورس يشتغل.")+' '+(has?"":"محتاج تلصق لينك قايمة التشغيل مرة واحدة.")+' الدرس بيتسجّل بعد مشاهدة 70% منه، وفي الآخر بتاخد شهادة.</p><div class="fm"><button class="pbtn" data-oc="'+esc(id)+'">▶ '+(k?"كمّل الكورس":"ابدأ الكورس")+'</button><button class="mx" data-cl="pm">إغلاق</button></div>';$("pm").hidden=false}
+ $("pmb").innerHTML=cvA(c,1)+'<div class="tags"><span class="tag">'+esc(c.cat)+'</span><span class="tag free">'+esc(subOf(c))+'</span><span class="tag">يشتغل جوا الموقع</span></div><h3>'+esc(c.t)+'</h3><p class="mute">'+esc(c.by)+'</p><div class="bar"><i style="width:'+(n?Math.round(k/n*100):0)+'%"></i></div><p class="mute">'+(n?"التقدم "+k+" من "+n+" درس":"عدد الدروس هيتحدد تلقائي أول ما الكورس يشتغل.")+' '+(has?"":"محتاج تلصق لينك قايمة التشغيل مرة واحدة.")+' الدرس بيتسجّل بعد مشاهدة 70% منه، وفي الآخر بتاخد شهادة.</p><div class="fm"><button class="pbtn" data-oc="'+esc(id)+'">▶ '+(began(c)?"تابع الدراسة":"ابدأ الكورس")+'</button><button class="mx" data-cl="pm">إغلاق</button></div>';$("pm").hidden=false}
 function askDel(id){const c=AC().find(x=>x.id===id);$("pmb").innerHTML='<h3>🗑 حذف الكورس</h3><p class="mute">هتحذف «'+esc(c.t)+'» مع كل تقدمك فيه. تقدر ترجّعه بعدين من زرار الاسترجاع، لكن التقدم مش هيرجع.</p><div class="fm"><button class="pbtn" style="background:#ef4444;color:#fff" data-delok="'+esc(id)+'">أيوه، احذف</button><button class="mx" data-cl="pm">لأ</button></div>';$("pm").hidden=false}
 function wipe(id){["d","w","dur","n","tt","ok","pl"].forEach(k=>{if(st.yc[k])delete st.yc[k][id]});delete st.yc.ov[id];const ix=st.yc.c.findIndex(x=>x.id===id);if(ix>=0)st.yc.c.splice(ix,1);else st.yc.hid[id]=1;save()}
 let eid=null,eimg;
-function prevE(){const c=AC().find(x=>x.id===eid),im=eimg===undefined?c.img:eimg,p=$("eprev");p.className="cv big"+(im?" im":"");p.style.backgroundImage=im?"url('"+iu(im)+"')":"";p.innerHTML=im?"":"<span>"+(CATI[$("ecat").value]||["📘"])[0]+"</span>";const dl=$("edl");if(dl){const ok=im&&/^data:/.test(im);dl.hidden=!ok;if(ok){dl.href=im;dl.download=eid+".jpg"}}}
+function prevE(){const c=AC().find(x=>x.id===eid),im=eimg===undefined?c.img:eimg,p=$("eprev");p.className="cv big"+(im?" im":"");p.style.backgroundImage=im?"url('"+iu(im)+"')":"";p.innerHTML=im?"":"<span>"+catIcon($("ecat").value)+"</span>";const dl=$("edl");if(dl){const ok=im&&/^data:/.test(im);dl.hidden=!ok;if(ok){dl.href=im;dl.download=eid+".jpg"}}}
 function edit(id){const c=AC().find(x=>x.id===id);eid=id;eimg=undefined;
- $("pmb").innerHTML='<h3>✏ تعديل الكورس</h3><label class="mute">الاسم</label><input class="in" id="enm" value="'+esc(c.t)+'"><div class="fm"><div><label class="mute">القسم</label><br><select id="ecat">'+opts(["برمجة","محاسبة"],c.cat)+'</select></div><div><label class="mute">التصنيف</label><br><select id="esub"></select></div></div><label class="mute">صورة الكورس</label><div id="eprev" class="cv big"></div><div class="fm"><label class="pbtn" style="display:inline-block;cursor:pointer">📷 اختار صورة<input type="file" id="efile" accept="image/*" hidden></label><button class="mx" id="erm" style="background:#ef4444;color:#fff">🗑 شيل الصورة</button><a class="mx" id="edl" hidden style="display:inline-block;text-decoration:none">⬇ نزّل الصورة للرفع على GitHub</a></div><label class="mute">أو مسار/رابط الصورة (اختياري)</label><input class="in" id="eurl" dir="ltr" placeholder="images/my-photo.jpg أو https://..." value="'+esc(c.img&&!/^data:/.test(c.img)?c.img:"")+'">'+(window.CLOUD?'<p class="mute" style="font-size:12px;margin:0 0 8px">الصورة اللي بتختارها بتتحفظ على حسابك وبتظهر على كل أجهزتك. ولو عايز صورة تظهر لكل الناس حطها في فولدر <b>images</b> على GitHub باسم <b dir="ltr">'+esc(id)+'.jpg</b>.</p>':'<p class="mute" style="font-size:12px;margin:0 0 8px">الصورة اللي بتختارها من هنا بتتحفظ على الجهاز ده بس. عشان تظهر على الموبايل كمان: نزّلها وارفعها في فولدر <b>images</b> على GitHub باسم <b dir="ltr">'+esc(id)+'.jpg</b> وهتظهر لوحدها على كل الأجهزة.</p>')+'<div class="fm"><button class="pbtn" id="esave">💾 حفظ</button><button class="mx" data-cl="pm">إلغاء</button></div>';
- const fs=()=>{$("esub").innerHTML=opts(subList($("ecat").value),$("ecat").value===c.cat?subOf(c):"")};fs();$("ecat").onchange=()=>{fs();prevE()};$("eurl").oninput=e=>{const v=e.target.value.trim();eimg=v||undefined;prevE()};prevE();$("pm").hidden=false}
-function saveE(){const ov=st.yc.ov[eid]=st.yc.ov[eid]||{},nm=$("enm").value.trim();if(nm)ov.t=nm;ov.cat=$("ecat").value;ov.sub=$("esub").value;if(eimg!==undefined){if(eimg)ov.img=eimg;else ov.img=""}save();$("pm").hidden=true;toast("💾 اتحفظ التعديل");yH()}
+ $("pmb").innerHTML='<h3>✏ تعديل الكورس</h3><label class="mute">الاسم</label><input class="in" id="enm" value="'+esc(c.t)+'"><div class="fm"><div><label class="mute">القسم</label><br><select id="ecat">'+opts(catList(),c.cat)+'<option value="__new">➕ تصنيف جديد…</option></select><input class="in" id="ecn" placeholder="اسم التصنيف الجديد" maxlength="24" hidden><input class="in" id="eci" placeholder="أيقونة 🙂" maxlength="6" hidden></div><div><label class="mute">التصنيف</label><br><select id="esub"></select><input class="in" id="esn" placeholder="اسم التصنيف الفرعي" maxlength="24" hidden></div></div><label class="mute">صورة الكورس</label><div id="eprev" class="cv big"></div><div class="fm"><label class="pbtn" style="display:inline-block;cursor:pointer">📷 اختار صورة<input type="file" id="efile" accept="image/*" hidden></label><button class="mx" id="erm" style="background:#ef4444;color:#fff">🗑 شيل الصورة</button><a class="mx" id="edl" hidden style="display:inline-block;text-decoration:none">⬇ نزّل الصورة للرفع على GitHub</a></div><label class="mute">أو مسار/رابط الصورة (اختياري)</label><input class="in" id="eurl" dir="ltr" placeholder="images/my-photo.jpg أو https://..." value="'+esc(c.img&&!/^data:/.test(c.img)?c.img:"")+'">'+(window.CLOUD?'<p class="mute" style="font-size:12px;margin:0 0 8px">الصورة اللي بتختارها بتتحفظ على حسابك وبتظهر على كل أجهزتك. ولو عايز صورة تظهر لكل الناس حطها في فولدر <b>images</b> على GitHub باسم <b dir="ltr">'+esc(id)+'.jpg</b>.</p>':'<p class="mute" style="font-size:12px;margin:0 0 8px">الصورة اللي بتختارها من هنا بتتحفظ على الجهاز ده بس. عشان تظهر على الموبايل كمان: نزّلها وارفعها في فولدر <b>images</b> على GitHub باسم <b dir="ltr">'+esc(id)+'.jpg</b> وهتظهر لوحدها على كل الأجهزة.</p>')+'<div class="fm"><button class="pbtn" id="esave">💾 حفظ</button><button class="mx" data-cl="pm">إلغاء</button></div>';
+ const fs=()=>{const nw=$("ecat").value==="__new";$("ecn").hidden=!nw;$("eci").hidden=!nw;$("esub").innerHTML=opts(subList($("ecat").value),$("ecat").value===c.cat?subOf(c):"")+'<option value="__new">➕ تصنيف فرعي جديد…</option>';$("esn").hidden=$("esub").value!=="__new"};fs();$("esub").onchange=()=>{$("esn").hidden=$("esub").value!=="__new"};$("ecat").onchange=()=>{fs();prevE()};$("eurl").oninput=e=>{const v=e.target.value.trim();eimg=v||undefined;prevE()};prevE();$("pm").hidden=false}
+function saveE(){const cat=resolveCat("ecat","ecn","eci");if(!cat){toast("اكتب اسم التصنيف الجديد");return}const sub=resolveSub("esub","esn"),ov=st.yc.ov[eid]=st.yc.ov[eid]||{},nm=$("enm").value.trim();if(nm)ov.t=nm;ov.cat=cat;ov.sub=sub;if(eimg!==undefined){if(eimg)ov.img=eimg;else ov.img=""}save();$("pm").hidden=true;toast("💾 اتحفظ التعديل");yH()}
 function readImg(f,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const w=640,h=360,cv=document.createElement("canvas");cv.width=w;cv.height=h;const x=cv.getContext("2d"),sc=Math.max(w/im.width,h/im.height),dw=im.width*sc,dh=im.height*sc;x.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh);cb(cv.toDataURL("image/jpeg",.8))};im.src=r.result};r.readAsDataURL(f)}
 function vEdit(e){const x=[...V,...st.mine.map(m=>({t:m.t,e:m.e}))].find(y=>y.e===e)||{t:""};$("pmb").innerHTML='<h3>✏ تعديل اسم الفيديو</h3><input class="in" id="vnm" value="'+esc(st.vren[e]||x.t)+'"><div class="fm"><button class="pbtn" data-vsv="'+esc(e)+'">💾 حفظ</button><button class="mx" data-cl="pm">إلغاء</button></div>';$("pm").hidden=false}
 function vAsk(e){$("pmb").innerHTML='<h3>🗑 حذف من مكتبتي</h3><p class="mute">تحذف الفيديو ده من مكتبتك؟</p><div class="fm"><button class="pbtn" style="background:#ef4444;color:#fff" data-vdok="'+esc(e)+'">أيوه، احذف</button><button class="mx" data-cl="pm">لأ</button></div>';$("pm").hidden=false}
@@ -557,7 +573,7 @@ function yV(){
  v.innerHTML='<button class="tab" id="yb">→ كل الكورسات</button><h3>'+esc(c.t)+'</h3><div class="bar"><i id="yb2" style="width:'+(n?Math.round(k/n*100):0)+'%"></i></div>'+
  (p?'':'<div class="note">الصق لينك قايمة التشغيل مرة واحدة عشان الدروس تشتغل هنا. <a class="go" target="_blank" rel="noopener" href="'+ytS(c.t+" "+c.by)+'">🔎 دوّر على القايمة في يوتيوب ↗</a><div class="fm"><input id="pl" placeholder="https://www.youtube.com/playlist?list=..."><button class="pbtn" id="ps">حفظ وابدأ</button></div></div>')+
  '<div class="yl"><div><div class="ph" id="yp">'+(p?"اختار درس من القايمة":"اربط القايمة أولًا")+'</div><div class="fm"><button class="pbtn" id="yn">⏭ الدرس اللي بعده</button><span class="chip" id="ypw"></span><span class="chip" id="ypt"></span>'+(n&&k>=n?'<input id="yname" placeholder="اسمك على الشهادة" value="'+esc(st.yc.name||"")+'"><button class="pbtn" id="yc">🎓 شهادتي</button>':'')+'</div></div><div class="ls" id="ls"></div></div>';
- $("yb").onclick=yH;const ps=$("ps");if(ps)ps.onclick=()=>{const q=pid($("pl").value);if(q){st.yc.pl[cc]=q;save();yP(ci)}};yL()}
+ $("yb").onclick=yH;const ps=$("ps");if(ps)ps.onclick=()=>{const q=pid($("pl").value);if(q){st.yc.pl[cc]=q;save();try{window.flushNow&&window.flushNow()}catch(e){};yP(ci)}};yL()}
 function cmd(f,a){const fr=document.querySelector("#yp iframe");if(fr)fr.contentWindow.postMessage(JSON.stringify({event:"command",func:f,args:a||[]}),"*")}
 function go(i){ci=i;tgt=i;tgtT=Date.now();lastT=-1;cmd("playVideoAt",[i]);cmd("playVideo");yL()}
 function yP(i){const c=cur(),p=c.p||st.yc.pl[cc];
@@ -565,7 +581,7 @@ function yP(i){const c=cur(),p=c.p||st.yc.pl[cc];
  ci=i;yV();if(!p)return;playing=cc;pend=i;lastT=-1;
  $("yp").innerHTML='<iframe src="https://www.youtube.com/embed/videoseries?autoplay=1&playsinline=1&enablejsapi=1&rel=0&list='+encodeURIComponent(p)+'" title="'+esc(c.t)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
  const f=document.querySelector("#yp iframe");f.onload=()=>f.contentWindow.postMessage(JSON.stringify({event:"listening"}),"*")}
-function mark(i){const c=cur(),d=st.yc.d[cc]=st.yc.d[cc]||{};if(d[i])return;d[i]=1;save();const n=cN(c);yL();
+function mark(i){const c=cur(),d=st.yc.d[cc]=st.yc.d[cc]||{};if(d[i])return;d[i]=1;save();try{window.flushNow&&window.flushNow()}catch(e){};const n=cN(c);yL();
  if(n&&prog(c)>=n){if(!st.yc.ok[cc])celebrate(c);else toast("🎓 الكورس مكتمل، اضغط شهادتي");return}
  toast("✅ اتسجّل الدرس "+(i+1)+(n?" من "+n:"")+" بعد ما شاهدته")}
 function nextBtn(){const c=cur(),n=cN(c),d=st.yc.d[cc]||{};if(!d[ci]){toast("👁 لازم تشوف "+Math.round(TH*100)+"% من الدرس الأول (شاهدت "+pctOf(cc,ci)+"%)");return}if(!n||ci+1<n)yP(ci+1);else toast("ده آخر درس 🎉")}
@@ -585,7 +601,7 @@ window.addEventListener("message",ev=>{const f=document.querySelector("#yp ifram
  if(ch){save();yL()}else if(Date.now()-lastUi>1000){lastUi=Date.now();save();wChip()}
  if(inf.playerState===0&&Date.now()-le>4000){le=Date.now();if(!(st.yc.d[cc]||{})[ci])toast("⚠ شاهدت "+pctOf(cc,ci)+"% بس من الدرس، محتاج "+Math.round(TH*100)+"% عشان يتسجّل")}});
 function confetti(){const cv=$("cf"),x=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;const P=Array.from({length:150},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.6,r:4+Math.random()*6,v:2+Math.random()*4,s:Math.random()*2-1,c:"hsl("+Math.random()*360+",90%,60%)",a:Math.random()*6}));let f=0;(function t(){x.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.y+=p.v;p.x+=p.s+Math.sin(p.a+=.05);x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r,p.r*1.6)});if(++f<300&&!$("cel").hidden)requestAnimationFrame(t);else x.clearRect(0,0,cv.width,cv.height)})()}
-function celebrate(c){st.yc.ok[c.id]=1;save();yL();
+function celebrate(c){st.yc.ok[c.id]=1;save();try{window.flushNow&&window.flushNow()}catch(e){};yL();
  $("celb").innerHTML='<div class="trophy">🏆</div><h2>مبروك! خلصت الكورس</h2><p class="mute">'+esc(c.t)+'</p><input id="cname" placeholder="اسمك على الشهادة" value="'+esc(st.yc.name||"")+'"><div class="fm" style="justify-content:center"><button class="pbtn" id="cgo">🎓 اطلع شهادتي</button><button class="mx" data-cl="cel">بعدين</button></div>';
  $("cel").hidden=false;confetti()}
 function cert(nm){const c=AC().find(x=>x.id===cc);st.yc.name=(nm!==undefined?nm:($("yname")||{value:st.yc.name||""}).value).trim();save();const cv=document.createElement("canvas");cv.width=1200;cv.height=800;const x=cv.getContext("2d");x.fillStyle="#06090f";x.fillRect(0,0,1200,800);x.strokeStyle="#2ec4f1";x.lineWidth=6;x.strokeRect(30,30,1140,740);x.strokeStyle="#1b2a40";x.lineWidth=2;x.strokeRect(50,50,1100,700);x.direction="rtl";x.textAlign="center";x.fillStyle="#2ec4f1";x.font="700 64px Cairo,Tahoma,Arial";x.fillText("شهادة إتمام كورس",600,190);x.fillStyle="#8aa0ba";x.font="32px Cairo,Tahoma,Arial";x.fillText("تشهد منصة ABDO ACADEMY بأن",600,290);x.fillStyle="#e8f1fb";x.font="700 70px Cairo,Tahoma,Arial";x.fillText(st.yc.name||"المتعلم المجتهد",600,400);x.fillStyle="#8aa0ba";x.font="32px Cairo,Tahoma,Arial";x.fillText("قد أتم بنجاح كورس",600,490);x.fillStyle="#7be0ff";x.font="700 48px Cairo,Tahoma,Arial";x.fillText(c.t,600,570);x.fillStyle="#8aa0ba";x.font="28px Cairo,Tahoma,Arial";x.fillText(new Date().toLocaleDateString("ar-EG")+" • "+LT(c).length+" درس",600,680);const u=cv.toDataURL("image/png");document.getElementById("ci").src=u;document.getElementById("cd").href=u;document.getElementById("cm").hidden=false}
@@ -643,25 +659,31 @@ gate.hidden=false;root.classList.add("gate");
 if(window.ALLOW_SIGNUP!==false)sigB.hidden=false;
 const showErr=m=>{errEl.textContent=m||""};
 const busy=(b,t)=>{logB.disabled=b;sigB.disabled=b;g("afg").disabled=b;stEl.textContent=t||""};
-const EM={"auth/invalid-credential":"الإيميل أو كلمة المرور غلط، راجعهم وجرّب تاني","auth/wrong-password":"كلمة المرور غلط","auth/user-not-found":"الإيميل ده مش مسجّل عندنا","auth/invalid-email":"الإيميل مش مكتوب صح، راجعه","auth/email-already-in-use":"الإيميل ده مسجّل قبل كده، سجّل دخول أو اضغط نسيت كلمة المرور","auth/weak-password":"كلمة المرور لازم تكون 6 حروف أو أرقام على الأقل","auth/too-many-requests":"محاولات كتير، استنى شوية وجرّب تاني","auth/network-request-failed":"مفيش اتصال بالنت، جرّب تاني","auth/operation-not-allowed":"فعّل Email/Password من Authentication في Firebase","permission-denied":"مفيش صلاحية: راجع Firestore Rules في Firebase"};
+const EM={"auth/invalid-credential":"الإيميل أو كلمة المرور غلط. لو لسه معندكش حساب اضغط إنشاء حساب جديد","auth/wrong-password":"كلمة المرور غلط","auth/user-not-found":"الإيميل ده مش مسجّل عندنا","auth/invalid-email":"الإيميل مش مكتوب صح، راجعه","auth/email-already-in-use":"الإيميل ده مسجّل قبل كده، سجّل دخول أو اضغط نسيت كلمة المرور","auth/weak-password":"كلمة المرور لازم تكون 6 حروف أو أرقام على الأقل","auth/too-many-requests":"محاولات كتير، استنى شوية وجرّب تاني","auth/network-request-failed":"مفيش اتصال بالنت، جرّب تاني","auth/operation-not-allowed":"فعّل Email/Password من Authentication في Firebase","permission-denied":"مفيش صلاحية: راجع Firestore Rules في Firebase"};
 const msg=e=>EM[e&&e.code]||("حصلت مشكلة: "+((e&&(e.code||e.message))||e));
 const B="https://www.gstatic.com/firebasejs/10.14.1/";
 let A,AU,FS;
 busy(true,"⏳ جاري التحميل…");
 try{[A,AU,FS]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")])}catch(e){busy(false);showErr("مش قادر أحمّل Firebase. اتأكد من النت وحدّث الصفحة.");return}
-const app=A.initializeApp(C),auth=AU.getAuth(app),db=FS.getFirestore(app);
+const app=A.initializeApp(C),auth=AU.initializeAuth(app,{persistence:AU.browserSessionPersistence}),db=FS.getFirestore(app);
 const em=u=>u.includes("@")?u:u+"@abdo-academy.app";
 const isMail=u=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(u);
 const okName=u=>/^[a-z0-9._-]{2,30}$/.test(u)||isMail(u);
 let user=null,uname="",dirty=false,tmr=null,imgSent={},myU=0,lastPull=0,sym="☁";
 
+function mergeLocal(a,b){
+ const y=b&&b.yc;if(!y)return 0;a.yc=a.yc||{};let ch=0;
+ ["pl","n","ok"].forEach(k=>{const o=y[k]||{};a.yc[k]=a.yc[k]||{};Object.keys(o).forEach(id=>{if(a.yc[k][id]===undefined){a.yc[k][id]=o[id];ch=1}})});
+ ["d","w","dur","tt"].forEach(k=>{const o=y[k]||{};a.yc[k]=a.yc[k]||{};Object.keys(o).forEach(id=>{const m=a.yc[k][id]=a.yc[k][id]||{},q=o[id]||{};Object.keys(q).forEach(i=>{if(k==="w"?(q[i]||0)>(m[i]||0):m[i]===undefined){m[i]=q[i];ch=1}})})});
+ (y.c||[]).forEach(c=>{a.yc.c=a.yc.c||[];if(!a.yc.c.some(x=>x.id===c.id)){a.yc.c.push(c);ch=1}});
+ return ch}
 function adoptState(o){
  Object.keys(st).forEach(k=>delete st[k]);
  Object.assign(st,{done:{},days:[],f:{acc:"الكل",dev:"الكل"}},o||{});
  st.f=st.f||{};st.f.acc=st.f.acc||"الكل";st.f.dev=st.f.dev||"الكل";
  st.mine=st.mine||[];st.vren=st.vren||{};
  st.yc=st.yc||{};st.yc.c=st.yc.c||[];st.yc.name=st.yc.name||"";
- ["pl","d","n","tt","ok","w","dur","hid","ov"].forEach(k=>{st.yc[k]=st.yc[k]||{}});
+ ["pl","d","n","tt","ok","w","dur","hid","ov","cats"].forEach(k=>{st.yc[k]=st.yc[k]||{}});
 }
 function rerender(){cc=null;try{g("yv").hidden=true}catch(e){}yH();rVid();all();rSites(SD,"sd","tSd","gSd");rSites(SA,"sa","tSa","gSa");route()}
 function setSync(x){sym=x;const e=g("sy");if(e)e.textContent=x}
@@ -672,8 +694,9 @@ function pack(){
  c._u=myU=Date.now();return c;
 }
 async function flush(){
+ clearTimeout(tmr);tmr=null;
  if(!user||!dirty)return;
- clearTimeout(tmr);dirty=false;setSync("⏳");
+ dirty=false;setSync("⏳");
  const uid=user.uid;
  try{
   const cur={};Object.entries(st.yc.ov||{}).forEach(([id,o])=>{if(o&&typeof o.img==="string"&&/^data:/.test(o.img))cur[id]=o.img});
@@ -683,7 +706,8 @@ async function flush(){
   setSync("☁");
  }catch(e){dirty=true;setSync("⚠");console.warn(e);clearTimeout(tmr);tmr=setTimeout(flush,15000)}
 }
-window.onSave=()=>{if(!user)return;dirty=true;setSync("⏳");clearTimeout(tmr);tmr=setTimeout(flush,5000)};
+window.onSave=()=>{if(!user)return;dirty=true;setSync("⏳");if(!tmr)tmr=setTimeout(flush,4000)};
+window.flushNow=()=>{if(user&&dirty)flush()};
 async function loadAll(first){
  SK="lh1_"+user.uid;
  const snap=await FS.getDoc(FS.doc(db,"users",user.uid));
@@ -699,6 +723,7 @@ async function loadAll(first){
  }
  const isnap=await FS.getDocs(FS.collection(db,"users",user.uid,"imgs"));
  const imgs={};isnap.forEach(d=>{imgs[d.id]=(d.data()||{}).data});
+ if(first&&data){try{const own=JSON.parse(localStorage.getItem(SK)||"null");if(own&&mergeLocal(data,own))upload=true}catch(e){}}
  adoptState(data);
  Object.entries(st.yc.ov).forEach(([id,o])=>{if(o&&o.img==="@cloud"){if(imgs[id])o.img=imgs[id];else delete o.img}});
  imgSent={};Object.keys(imgs).forEach(id=>{imgSent[id]=imgs[id]});
@@ -709,7 +734,7 @@ async function loadAll(first){
 }
 AU.onAuthStateChanged(auth,async u=>{
  if(!u){
-  user=null;clearTimeout(tmr);dirty=false;imgSent={};adoptState(null);SK="lh1_out";
+  user=null;clearTimeout(tmr);tmr=null;dirty=false;imgSent={};adoptState(null);SK="lh1_out";
   g("lo").hidden=true;root.classList.add("gate");gate.hidden=false;busy(false,"");return;
  }
  user=u;uname=(u.email||"").split("@")[0];
