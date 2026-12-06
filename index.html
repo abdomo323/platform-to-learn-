@@ -6,6 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ABDO ACADEMY | محاسبة وبرمجة</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<script>
+/* ========= إعدادات Firebase (الصق بيانات مشروعك هنا) =========
+   من Firebase Console > Project settings > Your apps > Web app > Config
+   لو سبتها فاضية الموقع هيشتغل عادي من غير حسابات (تقدم محفوظ على الجهاز بس). */
+window.FB_CONFIG={apiKey:"AIzaSyBzFAY0oGIQVgR-p-iPhnsXcv20yBlPmtY",authDomain:"abdo-academy-71435.firebaseapp.com",projectId:"abdo-academy-71435",storageBucket:"abdo-academy-71435.firebasestorage.app",messagingSenderId:"791988649948",appId:"1:791988649948:web:0560b63abbb97a98511919"};
+window.ALLOW_SIGNUP=true; /* خليها false بعد ما تعمل الحسابات اللي عايزها، عشان محدش يعمل حساب جديد */
+if(window.FB_CONFIG.apiKey&&window.FB_CONFIG.projectId)document.documentElement.classList.add("gate");
+</script>
 <style>
 :root{--bg:#06090f;--card:#0d1420;--card2:#111b2b;--line:#1b2a40;--txt:#e8f1fb;--mute:#8aa0ba;--acc:#2ec4f1;--acc2:#7be0ff;--ok:#34d399;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef6fc;--card:#fff;--card2:#f3f9fe;--line:#cfe3f3;--txt:#0b1c2c;--mute:#51697f;--acc:#0891c7;--acc2:#0b6e99;--ok:#059669}}
@@ -175,12 +183,62 @@ body[data-v="home"] nav a[href="#home"].l,body[data-v="acc"] nav a[href="#acc"].
 body[data-v="sdev"] #sdev,body[data-v="sacc"] #sacc{display:block;animation:pg .25s ease}
 body[data-v="sdev"] nav a[href="#sdev"].l,body[data-v="sacc"] nav a[href="#sacc"].l{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card2));color:var(--acc);font-weight:600}
 a.c.site{color:var(--txt)}.c.site .host{direction:ltr;text-align:right;font-size:12px;color:var(--mute);word-break:break-all}
+/* ===== صور الكورسات + الموبايل ===== */
+[hidden]{display:none!important}
+.cv .ci{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.cv .bd{z-index:2}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))}
+.today{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.pop{max-height:90vh;overflow:auto}
+button,a,.tab{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(hover:none){.c:hover,.tl:hover{transform:none}nav a.l:hover{transform:none}}
+@media(max-width:640px){
+ .wrap{padding:0 14px}
+ nav{position:relative}
+ nav .wrap{flex-wrap:wrap;overflow:visible;height:auto;min-height:0;padding:10px 12px;gap:6px}
+ nav .logo{font-size:16px}
+ nav .sp{display:none}
+ nav .dd{flex:1 1 calc(25% - 6px);min-width:0;display:flex}
+ nav .dd>a.l{width:100%}
+ nav .wrap>a.l{flex:1 1 calc(25% - 6px)}
+ nav a.l{min-width:0;height:54px;padding:3px 2px;font-size:10.5px;line-height:1.2;white-space:normal;text-align:center;border-radius:12px}
+ nav a.l b{font-size:19px}
+ header.hero{padding:30px 0 12px}
+ .hero p{font-size:14px}
+ .btn{padding:9px 14px;font-size:14px}
+ section{padding:22px 0}
+ section h2{font-size:22px;line-height:1.4}
+ .tabs{gap:6px;margin:10px 0 14px}
+ .tab{padding:6px 13px;font-size:13px}
+ .add input{min-width:0!important;max-width:none!important;flex:1 1 100%}
+ .add button{flex:1 1 40%}
+ .fm input,.fm select{min-width:0;flex:1 1 100%}
+ input,select,textarea{font-size:16px!important}
+ .ls{max-height:340px}
+ .pop{padding:16px;border-radius:18px}
+ .pb{flex-direction:column;align-items:flex-start}
+ .cv.big{height:110px}
+ #toast{max-width:90vw;white-space:normal;text-align:center;font-size:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+ .bgfx .bl{filter:blur(60px)}
+ .bgfx .wv{height:120px}
+ .md,.cm{padding:10px}
+ .mh{font-size:14px}
+}
+/* ===== تسجيل الدخول ===== */
+.authv{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;overflow:auto}
+html.gate nav,html.gate header.hero,html.gate section,html.gate footer{visibility:hidden}
+.nbr{display:none}#lo{font-size:13px;white-space:nowrap}
+@media(max-width:640px){
+ nav .logo{order:-3;flex:1 1 auto;min-width:0}
+ nav .tg{order:-2}
+ .nbr{display:block;flex:0 0 100%;height:0;order:-1}
+ #lo{font-size:12px;padding:6px 8px}
+}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);text-align:center;font-size:13px}
 </style>
 </head>
 <body id="top">
 <div class="bgfx"><div class="gr"></div><div class="bl b1"></div><div class="bl b2"></div><div class="bl b3"></div><div class="wv w1"></div><div class="wv w2"></div><div class="wv w3"></div><div class="wv w4"></div><div class="wv w5"></div></div>
-<nav><div class="wrap"><a class="logo" href="#yt">⚡ ABDO ACADEMY</a>
+<nav><div class="wrap"><a class="logo" href="#yt">⚡ ABDO ACADEMY</a><span class="nbr"></span>
 <div class="dd"><a class="l" href="#yt" data-yc="الكل|الكل" style="--d:0ms"><b>▶</b><span>كورسات يوتيوب</span></a><div class="mega"><a href="#yt" data-yc="برمجة|الكل"><b>💻</b><span>Coding</span></a><a href="#yt" data-yc="محاسبة|الكل"><b>📊</b><span>Accounting</span></a></div></div>
 <a class="l" href="#home" style="--d:70ms"><b>🌅</b><span>كل يوم جديد</span></a>
 <div class="dd"><a class="l" href="#acc" style="--d:140ms"><b>📊</b><span>تعلم محاسبة متنوع</span></a><div class="ddm"><a href="#acc" data-go="مبتدئ"><b>🌱</b>مبادئ</a><a href="#acc" data-go="متوسط"><b>📈</b>متوسط</a><a href="#acc" data-go="متقدم"><b>🚀</b>متقدم</a><a href="#acc" data-go="منصات"><b>🌐</b>منصات</a></div></div>
@@ -188,7 +246,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);text-al
 <a class="l" href="#vid" style="--d:280ms"><b>🪐</b><span>فيديوهات</span></a>
 <a class="l" href="#sdev" style="--d:350ms"><b>🌐</b><span>مواقع برمجة</span></a>
 <a class="l" href="#sacc" style="--d:420ms"><b>🏦</b><span>مواقع محاسبة</span></a>
-<span class="sp"></span><button class="tg" id="tg" aria-label="تبديل الثيم">🌓</button></div></nav>
+<span class="sp"></span><button class="tg" id="lo" hidden title="تسجيل الخروج"></button><button class="tg" id="tg" aria-label="تبديل الثيم">🌓</button></div></nav>
 
 <header class="hero"><div class="wrap">
 <h1>اتعلم كل يوم <span>حاجة جديدة</span></h1>
@@ -211,6 +269,16 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);text-al
 </div></section>
 <div class="ov" id="pm" hidden><div class="pop" id="pmb"></div></div>
 <div class="ov" id="cel" hidden><canvas id="cf"></canvas><div class="pop celeb" id="celb"></div></div>
+<div class="authv" id="auth" hidden><div class="pop" style="max-width:420px">
+<div style="text-align:center;font-size:46px">🔐</div><h3 style="text-align:center;margin:4px 0">ABDO ACADEMY</h3>
+<p class="mute" style="text-align:center">سجّل دخولك عشان تقدمك وصور كورساتك تتحفظ وتظهر على كل أجهزتك.</p>
+<form id="authf" autocomplete="on">
+<input class="in" id="au" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr" placeholder="اسم المستخدم (مثلًا 10)">
+<input class="in" id="ap" name="password" type="password" autocomplete="current-password" dir="ltr" placeholder="كلمة المرور">
+<p id="aerr" style="color:#ef4444;min-height:1.5em;margin:0 0 8px;font-size:14px"></p>
+<div class="fm" style="justify-content:center"><button class="pbtn" id="alog" type="submit">دخول</button><button class="mx" id="asign" type="button" hidden>إنشاء حساب جديد</button></div>
+</form><p id="astat" class="mute" style="text-align:center;margin:6px 0 0"></p>
+</div></div>
 <div id="toast"></div>
 <div class="cm" id="cm" hidden><div><img id="ci" alt="شهادة"><br><a class="go" id="cd" download="certificate.png">⬇ تحميل الشهادة</a> &nbsp; <button class="mx" id="cx">✕ إغلاق</button></div></div>
 
@@ -284,9 +352,9 @@ const DEV=[
 {k:"منصات",t:"منصة معارف",s:"معارف",d:"دور على البرمجة وتطوير الويب.",u:"https://www.m3aarf.com",f:1,sr:1}
 ];
 const st={done:{},days:[],f:{acc:"الكل",dev:"الكل"}};
-let canSave=true;
-try{const r=localStorage.getItem("lh1");if(r)Object.assign(st,JSON.parse(r))}catch(e){}
-const save=()=>{try{localStorage.setItem("lh1",JSON.stringify(st))}catch(e){}};
+let canSave=true,SK="lh1";
+try{const r=localStorage.getItem(SK);if(r)Object.assign(st,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}try{window.onSave&&window.onSave()}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function render(id,data,key,tabs,grid,bar){
  const ks=["الكل",...new Set(data.map(x=>x.k))];
@@ -380,7 +448,8 @@ const SUBS={"برمجة":[["HTML","🌐"],["CSS","🎨"],["JavaScript","⚡"],["
 const CATI={"برمجة":["💻","Coding"],"محاسبة":["📊","Accounting"]};
 const subOf=c=>c.sub||(c.cat==="برمجة"?(c.tp||"أخرى"):(["مبتدئ","متوسط","متقدم"].includes(c.lv)?c.lv:"أخرى"));
 const subList=cat=>{const a=SUBS[cat].map(x=>x[0]);AC().filter(c=>c.cat===cat).forEach(c=>{const k=subOf(c);if(!a.includes(k)&&k!=="أخرى")a.push(k)});a.push("أخرى");return a};
-const cvA=(c,big,x)=>'<div class="cv'+(big?" big":"")+(c.img?" im":"")+'" style="--h:'+hue(c.id)+(c.img?";background-image:url("+c.img+")":"")+'">'+(c.img?"":"<span>"+(CATI[c.cat]||["📘"])[0]+"</span>")+(x||"")+'</div>';
+const iu=u=>/^data:/.test(u)?u:encodeURI(u).replace(/['"()]/g,ch=>"%"+ch.charCodeAt(0).toString(16));
+const cvA=(c,big,x)=>'<div class="cv'+(big?" big":"")+(c.img?" im":"")+'" style="--h:'+hue(c.id)+(c.img?";background-image:url('"+iu(c.img)+"')":"")+'">'+(c.img?"":"<span>"+(CATI[c.cat]||["📘"])[0]+"</span>")+(c.img===""?"":(c.img?"":'<img class="ci" src="images/'+encodeURIComponent(c.id)+'.jpg" alt="" loading="lazy" onerror="this.remove()">'))+(x||"")+'</div>';
 const opts=(a,v)=>a.map(k=>'<option'+(k===v?" selected":"")+'>'+esc(k)+'</option>').join("");
 function card(c,ix){const n=cN(c),k=prog(c);return '<div class="c" style="--d:'+Math.min(ix,12)*45+'ms"><button class="xb" data-del="'+esc(c.id)+'" title="حذف الكورس">✕</button><button class="eb" data-edit="'+esc(c.id)+'" title="تعديل الاسم والصورة">✏</button>'+cvA(c,0,n&&k>=n?'<i class="bd">🎓 مكتمل</i>':'')+'<div class="tags"><span class="tag">'+esc(c.cat)+'</span><span class="tag free">'+esc(subOf(c))+'</span><span class="tag">'+(n?n+" درس":"قائمة تشغيل")+'</span></div><h4>'+esc(c.t)+'</h4><p>'+esc(c.by)+' • '+(n?"التقدم "+k+"/"+n:"العدد بيتحدد أول ما تشغّله")+'</p><div class="bar" style="margin:4px 0"><i style="width:'+(n?Math.round(k/n*100):0)+'%"></i></div><div class="row"><button class="pbtn" data-pop="'+esc(c.id)+'">'+(k?"كمّل":"ابدأ")+' ▶</button></div></div>'}
 function yH(){
@@ -396,7 +465,10 @@ function yH(){
    h+='<div class="tabs fl"><button class="tab sm '+(cf==="الكل"?"on":"")+'" data-yc="الكل|الكل">📚 الكل ('+AC().length+')</button>'+Object.keys(CATI).map(k=>'<button class="tab sm '+(cf===k?"on":"")+'" data-yc="'+k+'|الكل">'+CATI[k][0]+' '+CATI[k][1]+'</button>').join("")+'</div>'+(cf==="الكل"?"":'<div class="tabs fl"><button class="tab sm '+(sf==="الكل"?"on":"")+'" data-yc="'+cf+'|الكل">الكل ('+all.length+')</button>'+subs.map(k=>'<button class="tab sm '+(sf===k?"on":"")+'" data-yc="'+cf+'|'+esc(k)+'">'+ic(k)+' '+esc(k)+'</button>').join("")+'</div>')+'<div class="grid">'+(L.length?L.map(card).join(""):'<p class="mute">مفيش كورسات هنا. أضف كورس من تحت.</p>')+'</div>'}
  const hn=Object.keys(st.yc.hid).length;
  h+='<div class="note"><b>➕ أضف كورس من يوتيوب</b><div class="fm"><input id="nt" placeholder="اسم الكورس"><input id="nl" placeholder="لينك قائمة التشغيل"><input id="nn" type="number" min="1" placeholder="عدد الدروس (اختياري)"><select id="nc"><option>برمجة</option><option>محاسبة</option></select><select id="ns"></select><button class="pbtn" id="na">أضف</button></div><span id="nm"></span></div>'+(hn?'<p><button class="tab" data-restore="1">↺ استرجاع الكورسات المحذوفة ('+hn+')</button></p>':"");
+ const di=AC().filter(c=>c.img&&/^data:/.test(c.img));
+ if(di.length&&!window.CLOUD)h+='<div class="note"><b>📱 صور الكورسات على الموبايل</b><p class="mute" style="margin:4px 0 8px">الصور اللي رفعتها محفوظة على الجهاز ده بس. نزّلها كلها وارفعها في فولدر <b>images</b> على GitHub (بنفس الأسماء) وهتظهر على الموبايل واللابتوب.</p><button class="pbtn" id="expi">⬇ نزّل كل الصور ('+di.length+')</button></div>';
  el.innerHTML=h;
+ const eb=$("expi");if(eb)eb.onclick=()=>{di.forEach((c,i)=>setTimeout(()=>{const a=document.createElement("a");a.href=c.img;a.download=c.id+".jpg";document.body.appendChild(a);a.click();a.remove()},i*500))};
  const nc=$("nc"),ns=$("ns");nc.value=cf!=="الكل"?cf:"برمجة";const fs=()=>{ns.innerHTML=opts(subList(nc.value),sf!=="الكل"&&sf!=="*"?sf:"")};fs();nc.onchange=fs;
  $("na").onclick=()=>{const t=$("nt").value.trim(),p=pid($("nl").value),n=parseInt($("nn").value)||0;if(!t||!p){$("nm").textContent="اكتب الاسم ولينك قائمة تشغيل صحيح (فيه list=)";return}st.yc.c.push({id:"c"+Date.now(),t:t,cat:nc.value,sub:ns.value,by:"YouTube",n:n,p:p});save();toast("✅ اتضاف الكورس");st.f.yc=nc.value;st.f.ycl=ns.value;yH()}}
 function pop(id){const c=AC().find(x=>x.id===id),n=cN(c),k=prog(c),has=c.p||st.yc.pl[id];
@@ -404,10 +476,10 @@ function pop(id){const c=AC().find(x=>x.id===id),n=cN(c),k=prog(c),has=c.p||st.y
 function askDel(id){const c=AC().find(x=>x.id===id);$("pmb").innerHTML='<h3>🗑 حذف الكورس</h3><p class="mute">هتحذف «'+esc(c.t)+'» مع كل تقدمك فيه. تقدر ترجّعه بعدين من زرار الاسترجاع، لكن التقدم مش هيرجع.</p><div class="fm"><button class="pbtn" style="background:#ef4444;color:#fff" data-delok="'+esc(id)+'">أيوه، احذف</button><button class="mx" data-cl="pm">لأ</button></div>';$("pm").hidden=false}
 function wipe(id){["d","w","dur","n","tt","ok","pl"].forEach(k=>{if(st.yc[k])delete st.yc[k][id]});delete st.yc.ov[id];const ix=st.yc.c.findIndex(x=>x.id===id);if(ix>=0)st.yc.c.splice(ix,1);else st.yc.hid[id]=1;save()}
 let eid=null,eimg;
-function prevE(){const c=AC().find(x=>x.id===eid),im=eimg===undefined?c.img:eimg,p=$("eprev");p.className="cv big"+(im?" im":"");p.style.backgroundImage=im?"url("+im+")":"";p.innerHTML=im?"":"<span>"+(CATI[$("ecat").value]||["📘"])[0]+"</span>"}
+function prevE(){const c=AC().find(x=>x.id===eid),im=eimg===undefined?c.img:eimg,p=$("eprev");p.className="cv big"+(im?" im":"");p.style.backgroundImage=im?"url('"+iu(im)+"')":"";p.innerHTML=im?"":"<span>"+(CATI[$("ecat").value]||["📘"])[0]+"</span>";const dl=$("edl");if(dl){const ok=im&&/^data:/.test(im);dl.hidden=!ok;if(ok){dl.href=im;dl.download=eid+".jpg"}}}
 function edit(id){const c=AC().find(x=>x.id===id);eid=id;eimg=undefined;
- $("pmb").innerHTML='<h3>✏ تعديل الكورس</h3><label class="mute">الاسم</label><input class="in" id="enm" value="'+esc(c.t)+'"><div class="fm"><div><label class="mute">القسم</label><br><select id="ecat">'+opts(["برمجة","محاسبة"],c.cat)+'</select></div><div><label class="mute">التصنيف</label><br><select id="esub"></select></div></div><label class="mute">صورة الكورس</label><div id="eprev" class="cv big"></div><div class="fm"><label class="pbtn" style="display:inline-block;cursor:pointer">📷 اختار صورة<input type="file" id="efile" accept="image/*" hidden></label><button class="mx" id="erm" style="background:#ef4444;color:#fff">🗑 شيل الصورة</button></div><div class="fm"><button class="pbtn" id="esave">💾 حفظ</button><button class="mx" data-cl="pm">إلغاء</button></div>';
- const fs=()=>{$("esub").innerHTML=opts(subList($("ecat").value),$("ecat").value===c.cat?subOf(c):"")};fs();$("ecat").onchange=()=>{fs();prevE()};prevE();$("pm").hidden=false}
+ $("pmb").innerHTML='<h3>✏ تعديل الكورس</h3><label class="mute">الاسم</label><input class="in" id="enm" value="'+esc(c.t)+'"><div class="fm"><div><label class="mute">القسم</label><br><select id="ecat">'+opts(["برمجة","محاسبة"],c.cat)+'</select></div><div><label class="mute">التصنيف</label><br><select id="esub"></select></div></div><label class="mute">صورة الكورس</label><div id="eprev" class="cv big"></div><div class="fm"><label class="pbtn" style="display:inline-block;cursor:pointer">📷 اختار صورة<input type="file" id="efile" accept="image/*" hidden></label><button class="mx" id="erm" style="background:#ef4444;color:#fff">🗑 شيل الصورة</button><a class="mx" id="edl" hidden style="display:inline-block;text-decoration:none">⬇ نزّل الصورة للرفع على GitHub</a></div><label class="mute">أو مسار/رابط الصورة (اختياري)</label><input class="in" id="eurl" dir="ltr" placeholder="images/my-photo.jpg أو https://..." value="'+esc(c.img&&!/^data:/.test(c.img)?c.img:"")+'">'+(window.CLOUD?'<p class="mute" style="font-size:12px;margin:0 0 8px">الصورة اللي بتختارها بتتحفظ على حسابك وبتظهر على كل أجهزتك. ولو عايز صورة تظهر لكل الناس حطها في فولدر <b>images</b> على GitHub باسم <b dir="ltr">'+esc(id)+'.jpg</b>.</p>':'<p class="mute" style="font-size:12px;margin:0 0 8px">الصورة اللي بتختارها من هنا بتتحفظ على الجهاز ده بس. عشان تظهر على الموبايل كمان: نزّلها وارفعها في فولدر <b>images</b> على GitHub باسم <b dir="ltr">'+esc(id)+'.jpg</b> وهتظهر لوحدها على كل الأجهزة.</p>')+'<div class="fm"><button class="pbtn" id="esave">💾 حفظ</button><button class="mx" data-cl="pm">إلغاء</button></div>';
+ const fs=()=>{$("esub").innerHTML=opts(subList($("ecat").value),$("ecat").value===c.cat?subOf(c):"")};fs();$("ecat").onchange=()=>{fs();prevE()};$("eurl").oninput=e=>{const v=e.target.value.trim();eimg=v||undefined;prevE()};prevE();$("pm").hidden=false}
 function saveE(){const ov=st.yc.ov[eid]=st.yc.ov[eid]||{},nm=$("enm").value.trim();if(nm)ov.t=nm;ov.cat=$("ecat").value;ov.sub=$("esub").value;if(eimg!==undefined){if(eimg)ov.img=eimg;else ov.img=""}save();$("pm").hidden=true;toast("💾 اتحفظ التعديل");yH()}
 function readImg(f,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const w=640,h=360,cv=document.createElement("canvas");cv.width=w;cv.height=h;const x=cv.getContext("2d"),sc=Math.max(w/im.width,h/im.height),dw=im.width*sc,dh=im.height*sc;x.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh);cb(cv.toDataURL("image/jpeg",.8))};im.src=r.result};r.readAsDataURL(f)}
 function vEdit(e){const x=[...V,...st.mine.map(m=>({t:m.t,e:m.e}))].find(y=>y.e===e)||{t:""};$("pmb").innerHTML='<h3>✏ تعديل اسم الفيديو</h3><input class="in" id="vnm" value="'+esc(st.vren[e]||x.t)+'"><div class="fm"><button class="pbtn" data-vsv="'+esc(e)+'">💾 حفظ</button><button class="mx" data-cl="pm">إلغاء</button></div>';$("pm").hidden=false}
@@ -500,6 +572,124 @@ rSites(SD,"sd","tSd","gSd");rSites(SA,"sa","tSa","gSa");
 function route(){const h=location.hash.slice(1);document.body.dataset.v=["acc","dev","yt","vid","home","sdev","sacc"].includes(h)?h:"yt";window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);route();
 document.querySelectorAll(".ddm a[data-go]").forEach(a=>a.addEventListener("click",()=>{const sec=a.getAttribute("href")==="#acc"?["acc","tAcc","gAcc","bAcc"]:["dev","tDev","gDev","bDev"];st.f[sec[0]]=a.dataset.go;save();all()}));
+</script>
+<script>
+(async()=>{
+const C=window.FB_CONFIG||{};
+window.CLOUD=!!(C.apiKey&&C.projectId);
+if(!window.CLOUD)return;
+const g=id=>document.getElementById(id),root=document.documentElement;
+const gate=g("auth"),errEl=g("aerr"),stEl=g("astat"),logB=g("alog"),sigB=g("asign"),form=g("authf");
+gate.hidden=false;root.classList.add("gate");
+if(window.ALLOW_SIGNUP!==false)sigB.hidden=false;
+const showErr=m=>{errEl.textContent=m||""};
+const busy=(b,t)=>{logB.disabled=b;sigB.disabled=b;stEl.textContent=t||""};
+const EM={"auth/invalid-credential":"اسم المستخدم أو كلمة المرور غلط","auth/wrong-password":"كلمة المرور غلط","auth/user-not-found":"اسم المستخدم ده مش موجود","auth/invalid-email":"اسم المستخدم مش مقبول","auth/email-already-in-use":"اسم المستخدم ده موجود، اختار غيره","auth/weak-password":"كلمة المرور لازم تكون 6 حروف أو أرقام على الأقل","auth/too-many-requests":"محاولات كتير، استنى شوية وجرّب تاني","auth/network-request-failed":"مفيش اتصال بالنت، جرّب تاني","auth/operation-not-allowed":"فعّل Email/Password من Authentication في Firebase","permission-denied":"مفيش صلاحية: راجع Firestore Rules في Firebase"};
+const msg=e=>EM[e&&e.code]||("حصلت مشكلة: "+((e&&(e.code||e.message))||e));
+const B="https://www.gstatic.com/firebasejs/10.14.1/";
+let A,AU,FS;
+busy(true,"⏳ جاري التحميل…");
+try{[A,AU,FS]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")])}catch(e){busy(false);showErr("مش قادر أحمّل Firebase. اتأكد من النت وحدّث الصفحة.");return}
+const app=A.initializeApp(C),auth=AU.getAuth(app),db=FS.getFirestore(app);
+const em=u=>u+"@abdo-academy.app";
+const okName=u=>/^[a-z0-9._-]{2,30}$/.test(u);
+let user=null,uname="",dirty=false,tmr=null,imgSent={},myU=0,lastPull=0,sym="☁";
+
+function adoptState(o){
+ Object.keys(st).forEach(k=>delete st[k]);
+ Object.assign(st,{done:{},days:[],f:{acc:"الكل",dev:"الكل"}},o||{});
+ st.f=st.f||{};st.f.acc=st.f.acc||"الكل";st.f.dev=st.f.dev||"الكل";
+ st.mine=st.mine||[];st.vren=st.vren||{};
+ st.yc=st.yc||{};st.yc.c=st.yc.c||[];st.yc.name=st.yc.name||"";
+ ["pl","d","n","tt","ok","w","dur","hid","ov"].forEach(k=>{st.yc[k]=st.yc[k]||{}});
+}
+function rerender(){cc=null;try{g("yv").hidden=true}catch(e){}yH();rVid();all();rSites(SD,"sd","tSd","gSd");rSites(SA,"sa","tSa","gSa");route()}
+function setSync(x){sym=x;const e=g("sy");if(e)e.textContent=x}
+function paintUser(){const lo=g("lo");lo.hidden=false;lo.innerHTML="👤 "+esc(uname)+' · خروج <span id="sy">'+sym+"</span>"}
+function pack(){
+ const c=JSON.parse(JSON.stringify(st));
+ Object.values(c.yc.ov||{}).forEach(o=>{if(o&&typeof o.img==="string"&&/^data:/.test(o.img))o.img="@cloud"});
+ c._u=myU=Date.now();return c;
+}
+async function flush(){
+ if(!user||!dirty)return;
+ clearTimeout(tmr);dirty=false;setSync("⏳");
+ const uid=user.uid;
+ try{
+  const cur={};Object.entries(st.yc.ov||{}).forEach(([id,o])=>{if(o&&typeof o.img==="string"&&/^data:/.test(o.img))cur[id]=o.img});
+  for(const id of Object.keys(cur)){if(imgSent[id]!==cur[id]){await FS.setDoc(FS.doc(db,"users",uid,"imgs",id),{data:cur[id]});imgSent[id]=cur[id]}}
+  for(const id of Object.keys(imgSent)){if(!cur[id]){await FS.deleteDoc(FS.doc(db,"users",uid,"imgs",id));delete imgSent[id]}}
+  await FS.setDoc(FS.doc(db,"users",uid),pack());
+  setSync("☁");
+ }catch(e){dirty=true;setSync("⚠");console.warn(e);clearTimeout(tmr);tmr=setTimeout(flush,15000)}
+}
+window.onSave=()=>{if(!user)return;dirty=true;setSync("⏳");clearTimeout(tmr);tmr=setTimeout(flush,5000)};
+async function loadAll(first){
+ SK="lh1_"+user.uid;
+ const snap=await FS.getDoc(FS.doc(db,"users",user.uid));
+ let data=null,upload=false;
+ if(snap.exists())data=snap.data();
+ else{
+  try{
+   const own=localStorage.getItem(SK);
+   if(own)data=JSON.parse(own);
+   else if(!localStorage.getItem("lh1_migrated")){const old=localStorage.getItem("lh1");if(old)data=JSON.parse(old);localStorage.setItem("lh1_migrated",user.uid)}
+  }catch(e){}
+  upload=true;
+ }
+ const isnap=await FS.getDocs(FS.collection(db,"users",user.uid,"imgs"));
+ const imgs={};isnap.forEach(d=>{imgs[d.id]=(d.data()||{}).data});
+ adoptState(data);
+ Object.entries(st.yc.ov).forEach(([id,o])=>{if(o&&o.img==="@cloud"){if(imgs[id])o.img=imgs[id];else delete o.img}});
+ imgSent={};Object.keys(imgs).forEach(id=>{imgSent[id]=imgs[id]});
+ myU=st._u||0;lastPull=Date.now();
+ try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}
+ rerender();
+ if(upload){dirty=true;clearTimeout(tmr);tmr=setTimeout(flush,1500)}
+}
+AU.onAuthStateChanged(auth,async u=>{
+ if(!u){
+  user=null;clearTimeout(tmr);dirty=false;imgSent={};adoptState(null);SK="lh1_out";
+  g("lo").hidden=true;root.classList.add("gate");gate.hidden=false;busy(false,"");return;
+ }
+ user=u;uname=(u.email||"").split("@")[0];
+ busy(true,"⏳ جاري تحميل بياناتك…");gate.hidden=false;
+ try{await loadAll(true)}
+ catch(e){console.warn(e);user=null;try{await AU.signOut(auth)}catch(_){}busy(false);showErr(msg(e));return}
+ root.classList.remove("gate");gate.hidden=true;busy(false,"");g("ap").value="";showErr("");
+ paintUser();
+});
+form.onsubmit=async e=>{
+ e.preventDefault();showErr("");
+ const u=g("au").value.trim().toLowerCase(),p=g("ap").value;
+ if(!okName(u)){showErr("اسم المستخدم: حروف إنجليزي أو أرقام (2 لـ 30)، مثلًا 10");return}
+ if(!p){showErr("اكتب كلمة المرور");return}
+ busy(true,"⏳ جاري الدخول…");
+ try{await AU.signInWithEmailAndPassword(auth,em(u),p)}catch(er){busy(false);showErr(msg(er))}
+};
+sigB.onclick=async()=>{
+ showErr("");
+ const u=g("au").value.trim().toLowerCase(),p=g("ap").value;
+ if(!okName(u)){showErr("اسم المستخدم: حروف إنجليزي أو أرقام (2 لـ 30)، مثلًا 10");return}
+ if(p.length<6){showErr("كلمة المرور لازم تكون 6 حروف أو أرقام على الأقل");return}
+ busy(true,"⏳ جاري إنشاء الحساب…");
+ try{await AU.createUserWithEmailAndPassword(auth,em(u),p)}catch(er){busy(false);showErr(msg(er))}
+};
+g("lo").onclick=async()=>{
+ if(!confirm("تسجّل خروج؟"))return;
+ try{await flush()}catch(e){}
+ try{await AU.signOut(auth)}catch(e){}
+};
+document.addEventListener("visibilitychange",async()=>{
+ if(!user)return;
+ if(document.hidden){flush();return}
+ if(dirty||Date.now()-lastPull<30000)return;
+ if(document.querySelector("#yp iframe")||document.querySelector("#mf iframe")||document.querySelector("#fr iframe"))return;
+ lastPull=Date.now();
+ try{const s=await FS.getDoc(FS.doc(db,"users",user.uid));if(s.exists()&&(s.data()._u||0)>myU&&!dirty)await loadAll(false)}catch(e){}
+});
+window.addEventListener("pagehide",()=>{flush()});
+})();
 </script>
 </body>
 </html>
