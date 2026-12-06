@@ -224,7 +224,52 @@ button,a,.tab{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
  .mh{font-size:14px}
 }
 /* ===== تسجيل الدخول ===== */
-.authv{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;overflow:auto}
+/* ===== شاشة الدخول الجديدة ===== */
+.authv{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;overflow:auto;background:radial-gradient(800px 420px at 80% -10%,rgba(46,196,241,.18),transparent),radial-gradient(600px 400px at 0% 110%,rgba(46,196,241,.10),transparent),var(--bg)}
+.lg{width:min(960px,100%);display:grid;grid-template-columns:1fr 1.05fr;background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.35),0 0 60px rgba(46,196,241,.08);animation:lgin .6s cubic-bezier(.2,.9,.3,1) both}
+.lg-f{padding:40px 44px;display:flex;flex-direction:column;justify-content:center}
+.lg-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;margin-bottom:32px;color:var(--txt)}
+.lg-brand i{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--acc2),var(--acc));display:grid;place-items:center;color:#04121a;font-style:normal;font-weight:800;box-shadow:0 0 18px rgba(46,196,241,.45)}
+.lg-f h2{font-size:30px;margin:0 0 4px;line-height:1.3}
+.lg-f .sub{color:var(--mute);margin:0 0 24px;font-size:14px}
+.lg label{display:block;font-size:13px;color:var(--mute);margin:0 0 6px;font-weight:600}
+.lg .fld{position:relative;margin-bottom:16px}
+.lg .in{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:13px 16px;font:inherit;font-size:15px;transition:.2s}
+.lg .fld .in#ap{padding-right:48px}
+.lg .in:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 4px rgba(46,196,241,.16)}
+.lg .eye{position:absolute;right:6px;bottom:5px;width:38px;height:38px;border:0;border-radius:10px;background:transparent;color:var(--mute);cursor:pointer;font-size:17px}
+.lg .eye:hover{color:var(--acc);background:var(--card2)}
+.lg .eye:focus-visible,.lg .go:focus-visible,.lg .sg:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.lg .fg{display:block;margin:-6px 0 14px;background:none;border:0;padding:2px 0;color:var(--acc);font:inherit;font-size:13px;font-weight:600;cursor:pointer}.lg .fg:hover{text-decoration:underline}.lg .fg:disabled{opacity:.6}
+#aerr{color:#f43f5e;background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.35);border-radius:12px;padding:9px 12px;font-size:14px;margin:0 0 14px}
+#aerr:empty{display:none}
+.lg .go{width:100%;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;color:#04121a;background:linear-gradient(135deg,var(--acc2),var(--acc));box-shadow:0 10px 28px rgba(46,196,241,.35);transition:.2s}
+.lg .go:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 34px rgba(46,196,241,.5)}
+.lg .go:active:not(:disabled){transform:translateY(0)}
+.lg .go:disabled,.lg .sg:disabled{opacity:.6;cursor:wait}
+.lg .dv{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;margin:16px 0}
+.lg .dv::before,.lg .dv::after{content:"";flex:1;height:1px;background:var(--line)}
+.lg .alt:has(#asign[hidden]) .dv{display:none}
+.lg .sg{width:100%;background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:12px;font:inherit;font-weight:600;cursor:pointer;transition:.2s}
+.lg .sg:hover:not(:disabled){border-color:var(--acc);color:var(--acc)}
+#astat{text-align:center;color:var(--mute);min-height:1.4em;margin:10px 0 0;font-size:14px}
+.lg-v{position:relative;overflow:hidden;padding:36px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;color:#e8f1fb;background:radial-gradient(420px 320px at 70% 20%,rgba(46,196,241,.45),transparent 70%),radial-gradient(380px 300px at 10% 90%,rgba(123,224,255,.22),transparent 70%),linear-gradient(160deg,#0a1a2c,#050b14)}
+.lg-v::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:radial-gradient(circle at 50% 40%,#000,transparent 75%);mask-image:radial-gradient(circle at 50% 40%,#000,transparent 75%)}
+.lg-v>*{position:relative}
+.lg-v h3{font-size:26px;line-height:1.5;margin:0}
+.lg-v p{margin:6px 0 0;color:#9db6cf;font-size:14px}
+.gl{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px 16px;width:78%;animation:flt 6s ease-in-out infinite}
+.gl.b{margin-inline-start:auto;animation-delay:-3s}
+.gl b{display:block;font-size:14px}
+.gl .bar{height:8px;border-radius:9px;background:rgba(255,255,255,.12);margin-top:10px;overflow:hidden}
+.gl .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#2ec4f1,#7be0ff);width:var(--w)}
+.lg-cap{display:flex;align-items:center;gap:10px;font-size:14px}
+.lg-cap i{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#7be0ff,#2ec4f1);display:grid;place-items:center;color:#04121a;font-style:normal;font-weight:800}
+.lg-cap small{display:block;color:#9db6cf}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes lgin{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.lg,.gl{animation:none}}
+@media(max-width:820px){.lg{grid-template-columns:1fr}.lg-v{display:none}.lg-f{padding:30px 22px}.lg-brand{margin-bottom:22px}.lg-f h2{font-size:26px}}
 html.gate nav,html.gate header.hero,html.gate section,html.gate footer{visibility:hidden}
 .nbr{display:none}#lo{font-size:13px;white-space:nowrap}
 @media(max-width:640px){
@@ -269,16 +314,30 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);text-al
 </div></section>
 <div class="ov" id="pm" hidden><div class="pop" id="pmb"></div></div>
 <div class="ov" id="cel" hidden><canvas id="cf"></canvas><div class="pop celeb" id="celb"></div></div>
-<div class="authv" id="auth" hidden><div class="pop" style="max-width:420px">
-<div style="text-align:center;font-size:46px">🔐</div><h3 style="text-align:center;margin:4px 0">ABDO ACADEMY</h3>
-<p class="mute" style="text-align:center">سجّل دخولك عشان تقدمك وصور كورساتك تتحفظ وتظهر على كل أجهزتك.</p>
+<div class="authv" id="auth" hidden><div class="lg">
+<div class="lg-f">
+<div class="lg-brand"><i>A</i>ABDO ACADEMY</div>
+<h2>أهلاً بيك من تاني</h2>
+<p class="sub">سجّل دخولك عشان تقدمك وصور كورساتك تتحفظ وتظهر على كل أجهزتك.</p>
 <form id="authf" autocomplete="on">
-<input class="in" id="au" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr" placeholder="اسم المستخدم (مثلًا 10)">
-<input class="in" id="ap" name="password" type="password" autocomplete="current-password" dir="ltr" placeholder="كلمة المرور">
-<p id="aerr" style="color:#ef4444;min-height:1.5em;margin:0 0 8px;font-size:14px"></p>
-<div class="fm" style="justify-content:center"><button class="pbtn" id="alog" type="submit">دخول</button><button class="mx" id="asign" type="button" hidden>إنشاء حساب جديد</button></div>
-</form><p id="astat" class="mute" style="text-align:center;margin:6px 0 0"></p>
+<div class="fld"><label for="au">الإيميل</label><input class="in" id="au" name="username" type="text" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr" placeholder="name@gmail.com"></div>
+<div class="fld"><label for="ap">كلمة المرور</label><input class="in" id="ap" name="password" type="password" autocomplete="current-password" dir="ltr" placeholder="••••••••"><button type="button" class="eye" id="aeye" aria-label="إظهار كلمة المرور">👁</button></div>
+<button type="button" class="fg" id="afg">نسيت كلمة المرور؟</button>
+<p id="aerr" role="alert"></p>
+<button class="go" id="alog" type="submit">دخول</button>
+<div class="alt"><div class="dv">أو</div><button class="sg" id="asign" type="button" hidden>إنشاء حساب جديد</button></div>
+</form><p id="astat"></p>
+</div>
+<div class="lg-v" aria-hidden="true">
+<div><h3>حاسب وبرمج،<br>وكمّل من حيث وقفت</h3><p>محاسبة وبرمجة في مكان واحد، وتقدمك معاك على أي جهاز.</p></div>
+<div>
+<div class="gl"><b>📊 مسار المحاسبة</b><div class="bar"><i style="--w:68%"></i></div></div>
+<div class="gl b" style="margin-top:14px"><b>💻 مسار البرمجة</b><div class="bar"><i style="--w:42%"></i></div></div>
+</div>
+<div class="lg-cap"><i>A</i><div>ABDO ACADEMY<small>محاسبة وبرمجة</small></div></div>
+</div>
 </div></div>
+<script>(function(){var e=document.getElementById("aeye"),p=document.getElementById("ap");if(!e||!p)return;e.onclick=function(){var h=p.type==="password";p.type=h?"text":"password";e.textContent=h?"🙈":"👁";e.setAttribute("aria-label",h?"إخفاء كلمة المرور":"إظهار كلمة المرور")}})();</script>
 <div id="toast"></div>
 <div class="cm" id="cm" hidden><div><img id="ci" alt="شهادة"><br><a class="go" id="cd" download="certificate.png">⬇ تحميل الشهادة</a> &nbsp; <button class="mx" id="cx">✕ إغلاق</button></div></div>
 
@@ -583,16 +642,17 @@ const gate=g("auth"),errEl=g("aerr"),stEl=g("astat"),logB=g("alog"),sigB=g("asig
 gate.hidden=false;root.classList.add("gate");
 if(window.ALLOW_SIGNUP!==false)sigB.hidden=false;
 const showErr=m=>{errEl.textContent=m||""};
-const busy=(b,t)=>{logB.disabled=b;sigB.disabled=b;stEl.textContent=t||""};
-const EM={"auth/invalid-credential":"اسم المستخدم أو كلمة المرور غلط","auth/wrong-password":"كلمة المرور غلط","auth/user-not-found":"اسم المستخدم ده مش موجود","auth/invalid-email":"اسم المستخدم مش مقبول","auth/email-already-in-use":"اسم المستخدم ده موجود، اختار غيره","auth/weak-password":"كلمة المرور لازم تكون 6 حروف أو أرقام على الأقل","auth/too-many-requests":"محاولات كتير، استنى شوية وجرّب تاني","auth/network-request-failed":"مفيش اتصال بالنت، جرّب تاني","auth/operation-not-allowed":"فعّل Email/Password من Authentication في Firebase","permission-denied":"مفيش صلاحية: راجع Firestore Rules في Firebase"};
+const busy=(b,t)=>{logB.disabled=b;sigB.disabled=b;g("afg").disabled=b;stEl.textContent=t||""};
+const EM={"auth/invalid-credential":"الإيميل أو كلمة المرور غلط، راجعهم وجرّب تاني","auth/wrong-password":"كلمة المرور غلط","auth/user-not-found":"الإيميل ده مش مسجّل عندنا","auth/invalid-email":"الإيميل مش مكتوب صح، راجعه","auth/email-already-in-use":"الإيميل ده مسجّل قبل كده، سجّل دخول أو اضغط نسيت كلمة المرور","auth/weak-password":"كلمة المرور لازم تكون 6 حروف أو أرقام على الأقل","auth/too-many-requests":"محاولات كتير، استنى شوية وجرّب تاني","auth/network-request-failed":"مفيش اتصال بالنت، جرّب تاني","auth/operation-not-allowed":"فعّل Email/Password من Authentication في Firebase","permission-denied":"مفيش صلاحية: راجع Firestore Rules في Firebase"};
 const msg=e=>EM[e&&e.code]||("حصلت مشكلة: "+((e&&(e.code||e.message))||e));
 const B="https://www.gstatic.com/firebasejs/10.14.1/";
 let A,AU,FS;
 busy(true,"⏳ جاري التحميل…");
 try{[A,AU,FS]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")])}catch(e){busy(false);showErr("مش قادر أحمّل Firebase. اتأكد من النت وحدّث الصفحة.");return}
 const app=A.initializeApp(C),auth=AU.getAuth(app),db=FS.getFirestore(app);
-const em=u=>u+"@abdo-academy.app";
-const okName=u=>/^[a-z0-9._-]{2,30}$/.test(u);
+const em=u=>u.includes("@")?u:u+"@abdo-academy.app";
+const isMail=u=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(u);
+const okName=u=>/^[a-z0-9._-]{2,30}$/.test(u)||isMail(u);
 let user=null,uname="",dirty=false,tmr=null,imgSent={},myU=0,lastPull=0,sym="☁";
 
 function adoptState(o){
@@ -662,7 +722,7 @@ AU.onAuthStateChanged(auth,async u=>{
 form.onsubmit=async e=>{
  e.preventDefault();showErr("");
  const u=g("au").value.trim().toLowerCase(),p=g("ap").value;
- if(!okName(u)){showErr("اسم المستخدم: حروف إنجليزي أو أرقام (2 لـ 30)، مثلًا 10");return}
+ if(!okName(u)){showErr("اكتب إيميل صحيح، مثلًا name@gmail.com");return}
  if(!p){showErr("اكتب كلمة المرور");return}
  busy(true,"⏳ جاري الدخول…");
  try{await AU.signInWithEmailAndPassword(auth,em(u),p)}catch(er){busy(false);showErr(msg(er))}
@@ -670,10 +730,17 @@ form.onsubmit=async e=>{
 sigB.onclick=async()=>{
  showErr("");
  const u=g("au").value.trim().toLowerCase(),p=g("ap").value;
- if(!okName(u)){showErr("اسم المستخدم: حروف إنجليزي أو أرقام (2 لـ 30)، مثلًا 10");return}
+ if(!okName(u)){showErr("اكتب إيميل صحيح، مثلًا name@gmail.com");return}
  if(p.length<6){showErr("كلمة المرور لازم تكون 6 حروف أو أرقام على الأقل");return}
  busy(true,"⏳ جاري إنشاء الحساب…");
  try{await AU.createUserWithEmailAndPassword(auth,em(u),p)}catch(er){busy(false);showErr(msg(er))}
+};
+g("afg").onclick=async()=>{
+ showErr("");
+ const u=g("au").value.trim().toLowerCase();
+ if(!isMail(u)){showErr("اكتب إيميلك في الخانة اللي فوق الأول، وبعدين اضغط نسيت كلمة المرور");return}
+ busy(true,"⏳ جاري إرسال رابط الاسترجاع…");
+ try{await AU.sendPasswordResetEmail(auth,u);busy(false,"✅ بعتنا رابط تغيير كلمة المرور على إيميلك. شوف الوارد وكمان Spam.")}catch(er){busy(false);showErr(msg(er))}
 };
 g("lo").onclick=async()=>{
  if(!confirm("تسجّل خروج؟"))return;
