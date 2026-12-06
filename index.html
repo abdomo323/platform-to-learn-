@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مركز التعلم اليومي | محاسبة وبرمجة</title>
+<title>ABDO ACADEMY | محاسبة وبرمجة</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#06090f;--card:#0d1420;--card2:#111b2b;--line:#1b2a40;--txt:#e8f1fb;--mute:#8aa0ba;--acc:#2ec4f1;--acc2:#7be0ff;--ok:#34d399;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -131,14 +131,67 @@ header.hero{position:relative;overflow:hidden;isolation:isolate}
 .xb{right:22px}.eb{right:60px}.xb:hover{background:#ef4444;transform:scale(1.15) rotate(90deg)}.eb:hover{background:var(--acc);color:#04121a;transform:scale(1.15)}
 .cv.im{background-size:cover;background-position:center}
 .pop .in,.fm select{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 12px;font:inherit}.pop .in{width:100%;margin:4px 0 10px}
+
+.logo{background:linear-gradient(90deg,var(--acc),#a78bfa,var(--acc));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:1px;font-weight:800;animation:shine 4s linear infinite;white-space:nowrap}
+@keyframes shine{to{background-position:200% 0}}@keyframes navIn{from{opacity:0;transform:translateY(-14px) scale(.8)}}
+nav .wrap{min-height:76px;gap:10px}
+nav a.l{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:76px;height:62px;padding:4px 10px;border-radius:16px;background:var(--card2);border:1px solid var(--line);font-size:12px;color:var(--txt);position:relative;overflow:hidden;transition:.25s;animation:navIn .6s backwards;animation-delay:var(--d,0ms);white-space:nowrap}
+nav a.l b{font-size:22px;line-height:1.15;transition:.3s}
+nav a.l::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-130%);transition:.6s}
+nav a.l:hover{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 8px 22px rgba(46,196,241,.3);color:var(--acc)}nav a.l:hover b{transform:scale(1.25) rotate(-8deg)}nav a.l:hover::after{transform:translateX(130%)}
+body[data-v="home"] nav a[href="#home"].l,body[data-v="acc"] nav a[href="#acc"].l,body[data-v="dev"] nav a[href="#dev"].l,body[data-v="yt"] nav a[href="#yt"].l,body[data-v="vid"] nav a[href="#vid"].l{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card2));color:var(--acc);font-weight:600}
+.ddm{min-width:190px;padding:8px;gap:6px;grid-template-columns:1fr 1fr}.dd:hover .ddm,.dd:focus-within .ddm{display:grid;animation:pop .25s}
+.ddm a{display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 6px;border:1px solid var(--line);border-radius:12px;background:var(--card2);font-size:13px;transition:.2s}.ddm a b{font-size:22px;transition:.25s}.ddm a:hover{transform:translateY(-3px);border-color:var(--acc)}.ddm a:hover b{transform:scale(1.2)}
+.mega{width:auto;min-width:200px;padding:10px;gap:8px}.mega>a{aspect-ratio:auto;padding:10px 12px;border-radius:14px;gap:0}.mega>a b{font-size:26px}.mega>a span{font-size:14px}
+.tab.sm{padding:3px 12px;font-size:13px;margin:0}.tabs.fl{gap:6px;margin:8px 0 16px}
+.c.vc .xb{top:12px;left:12px;right:auto}.c.vc .eb{top:12px;left:50px;right:auto}.c.vc .tags{padding-left:84px}
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bgfx .gr{position:absolute;inset:-60px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%)}
+.bgfx .bl{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(90px);opacity:.22;animation:float 14s ease-in-out infinite}
+.bgfx .b1{background:var(--acc);top:-100px;right:-80px}.bgfx .b2{background:#8b5cf6;bottom:-120px;left:-60px;animation-delay:-5s}.bgfx .b3{background:#10b981;top:40%;left:40%;width:300px;height:300px;animation-delay:-9s;opacity:.12}
+/* ===== موجات ألوان ونجوم في الخلفية ===== */
+.bgfx .wv{position:absolute;left:0;right:0;height:190px;background-repeat:repeat-x;background-size:1200px 100%;will-change:background-position,transform}
+.bgfx .w1{top:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath fill='rgb(46,196,241)' d='M0 60 C200 120 400 120 600 60 S1000 0 1200 60 L1200 0 L0 0 Z'/%3E%3C/svg%3E");opacity:.20;animation:wvx 26s linear infinite,wvy 7s ease-in-out infinite}
+.bgfx .w2{top:0;height:150px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath fill='rgb(139,92,246)' d='M0 60 C200 120 400 120 600 60 S1000 0 1200 60 L1200 0 L0 0 Z'/%3E%3C/svg%3E");opacity:.17;background-size:900px 100%;animation:wvx 34s linear infinite reverse,wvy 9s ease-in-out -3s infinite}
+.bgfx .w3{bottom:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath fill='rgb(16,185,129)' d='M0 60 C200 0 400 0 600 60 S1000 120 1200 60 L1200 120 L0 120 Z'/%3E%3C/svg%3E");opacity:.17;animation:wvx 30s linear infinite reverse,wvy2 8s ease-in-out -2s infinite}
+.bgfx .w4{bottom:0;height:150px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath fill='rgb(46,196,241)' d='M0 60 C200 0 400 0 600 60 S1000 120 1200 60 L1200 120 L0 120 Z'/%3E%3C/svg%3E");opacity:.18;background-size:1000px 100%;animation:wvx 38s linear infinite,wvy2 10s ease-in-out -5s infinite}
+.bgfx .w5{bottom:0;height:120px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath fill='rgb(167,139,250)' d='M0 60 C200 0 400 0 600 60 S1000 120 1200 60 L1200 120 L0 120 Z'/%3E%3C/svg%3E");opacity:.14;background-size:700px 100%;animation:wvx 22s linear infinite,wvy2 6s ease-in-out -1s infinite}
+@keyframes wvx{to{background-position-x:1200px}}
+@keyframes wvy{50%{transform:translateY(14px)}}
+@keyframes wvy2{50%{transform:translateY(-14px)}}
+.bgfx .sr{position:absolute;border-radius:50%;background:var(--acc2);box-shadow:0 0 6px 1px var(--acc);opacity:.1;animation:twk ease-in-out infinite}
+.bgfx .sr.g{border-radius:0;background:none;box-shadow:none;color:var(--acc2);line-height:1;text-shadow:0 0 8px var(--acc)}
+@keyframes twk{0%,100%{opacity:.08;transform:scale(.6)}50%{opacity:.9;transform:scale(1.25)}}
+
+/* ===== القوائم المنسدلة: عمودية لتحت بدل المربعات ===== */
+.dd:hover .ddm,.dd:focus-within .ddm,.dd:hover .mega,.dd:focus-within .mega{display:flex;flex-direction:column;gap:4px;animation:pop .25s}
+.ddm,.mega{width:160px;min-width:160px;max-width:160px;padding:6px;border-radius:14px}
+.ddm a,.mega>a{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;aspect-ratio:auto;width:100%;padding:8px 10px;border:0;border-radius:10px;background:transparent;box-shadow:none;font-size:14px;font-weight:600;color:var(--txt)!important;white-space:nowrap;transition:.18s}
+.ddm a b,.mega>a b{font-size:19px;width:26px;text-align:center;flex:none}
+.mega>a span{font-size:14px;font-weight:600}
+.ddm a:hover,.mega>a:hover{transform:none;background:var(--card2);color:var(--acc)!important;box-shadow:none}
+.ddm a:hover b,.mega>a:hover b{transform:scale(1.2)}
+/* ===== الصفحات الجديدة ===== */
+body[data-v="sdev"] #sdev,body[data-v="sacc"] #sacc{display:block;animation:pg .25s ease}
+body[data-v="sdev"] nav a[href="#sdev"].l,body[data-v="sacc"] nav a[href="#sacc"].l{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card2));color:var(--acc);font-weight:600}
+a.c.site{color:var(--txt)}.c.site .host{direction:ltr;text-align:right;font-size:12px;color:var(--mute);word-break:break-all}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);text-align:center;font-size:13px}
 </style>
 </head>
 <body id="top">
-<nav><div class="wrap"><span class="logo">⚡ مركز التعلم</span><a class="l" href="#home">🏠 الرئيسية</a><div class="dd"><a class="l" href="#acc">📊 تعلم محاسبة ▾</a><div class="ddm"><a href="#acc" data-go="مبتدئ">مبادئ</a><a href="#acc" data-go="متوسط">متوسط</a><a href="#acc" data-go="متقدم">متقدم</a><a href="#acc" data-go="منصات">منصات ومواقع</a></div></div><div class="dd"><a class="l" href="#dev">💻 تعلم برمجة ▾</a><div class="ddm"><a href="#dev" data-go="HTML">HTML</a><a href="#dev" data-go="CSS">CSS</a><a href="#dev" data-go="JavaScript">JavaScript</a><a href="#dev" data-go="Node.js">Node.js</a></div></div><a class="l" href="#vid">🪐 فيديوهات</a><div class="dd"><a class="l" href="#yt" data-yc="الكل|الكل">▶ كورسات يوتيوب ▾</a><div class="mega"><a href="#yt" data-yc="برمجة|الكل"><b>💻</b><span>Coding</span><small>برمجة</small></a><a href="#yt" data-yc="محاسبة|الكل"><b>📊</b><span>Accounting</span><small>محاسبة</small></a></div></div><span class="sp"></span><button class="tg" id="tg" aria-label="تبديل الثيم">🌓</button></div></nav>
+<div class="bgfx"><div class="gr"></div><div class="bl b1"></div><div class="bl b2"></div><div class="bl b3"></div><div class="wv w1"></div><div class="wv w2"></div><div class="wv w3"></div><div class="wv w4"></div><div class="wv w5"></div></div>
+<nav><div class="wrap"><a class="logo" href="#yt">⚡ ABDO ACADEMY</a>
+<div class="dd"><a class="l" href="#yt" data-yc="الكل|الكل" style="--d:0ms"><b>▶</b><span>كورسات يوتيوب</span></a><div class="mega"><a href="#yt" data-yc="برمجة|الكل"><b>💻</b><span>Coding</span></a><a href="#yt" data-yc="محاسبة|الكل"><b>📊</b><span>Accounting</span></a></div></div>
+<a class="l" href="#home" style="--d:70ms"><b>🌅</b><span>كل يوم جديد</span></a>
+<div class="dd"><a class="l" href="#acc" style="--d:140ms"><b>📊</b><span>تعلم محاسبة متنوع</span></a><div class="ddm"><a href="#acc" data-go="مبتدئ"><b>🌱</b>مبادئ</a><a href="#acc" data-go="متوسط"><b>📈</b>متوسط</a><a href="#acc" data-go="متقدم"><b>🚀</b>متقدم</a><a href="#acc" data-go="منصات"><b>🌐</b>منصات</a></div></div>
+<div class="dd"><a class="l" href="#dev" style="--d:210ms"><b>💻</b><span>تعلم برمجة متنوع</span></a><div class="ddm"><a href="#dev" data-go="HTML"><b>🌐</b>HTML</a><a href="#dev" data-go="CSS"><b>🎨</b>CSS</a><a href="#dev" data-go="JavaScript"><b>⚡</b>JavaScript</a><a href="#dev" data-go="Node.js"><b>🟢</b>Node.js</a></div></div>
+<a class="l" href="#vid" style="--d:280ms"><b>🪐</b><span>فيديوهات</span></a>
+<a class="l" href="#sdev" style="--d:350ms"><b>🌐</b><span>مواقع برمجة</span></a>
+<a class="l" href="#sacc" style="--d:420ms"><b>🏦</b><span>مواقع محاسبة</span></a>
+<span class="sp"></span><button class="tg" id="tg" aria-label="تبديل الثيم">🌓</button></div></nav>
 
 <header class="hero"><div class="wrap">
-<h1>كل يوم <span>حاجة جديدة</span> في المحاسبة والبرمجة</h1>
+<h1>اتعلم كل يوم <span>حاجة جديدة</span></h1>
 <p>مكان واحد فيه كورسات ولينكات عربية للمحاسب اللي بيتعلم برمجة. اختار مسارك، علّم على اللي خلصته، وتابع تقدمك.</p>
 <div class="btns"><a class="btn p" href="#acc">📊 ابدأ المحاسبة</a><a class="btn" href="#dev">💻 ابدأ البرمجة</a></div>
 <div class="today" id="today"></div>
@@ -153,7 +206,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);text-al
 </div></section>
 
 <section id="yt"><div class="wrap">
-<h2>▶ كورسات يوتيوب (على طريقة Terra Courses)</h2><p>قوائم تشغيل يوتيوب منظمة كدروس: شغّل الدرس، وبيتسجّل بس لو شاهدت 70% منه، وكمّل لحد ما تخلص الكورس وتاخد شهادتك.</p>
+<h2>▶ كورسات يوتيوب</h2><p>قوائم تشغيل يوتيوب منظمة كدروس: شغّل الدرس، وبيتسجّل بس لو شاهدت 70% منه، وكمّل لحد ما تخلص الكورس وتاخد شهادتك.</p>
 <div id="yh"></div><div id="yv" hidden></div>
 </div></section>
 <div class="ov" id="pm" hidden><div class="pop" id="pmb"></div></div>
@@ -164,7 +217,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);text-al
 <section id="vid"><div class="wrap">
 <h2>🪐 كوكب المحاسبة وIFRS (الفيديوهات بتشتغل هنا)</h2><p>اضغط ▶ على أي فيديو وهيتفتح في المشغل اللي تحت من غير ما تسيب الموقع.</p>
 <div class="pl"><div class="fr" id="fr">اختار فيديو من القايمة تحت ▼</div><div class="pb"><b id="pt">المشغل</b><a class="go" id="po" href="#" target="_blank" rel="noopener" hidden>لو الفيديو مفتحش افتحه على YouTube ↗</a></div></div>
-<div class="add"><input id="ui" placeholder="الصق لينك فيديو أو قائمة تشغيل من YouTube (مثلًا من قناة MT محاسبة)"><button id="up">▶ شغّل</button><button class="s" id="us">💾 احفظ في مكتبتي</button></div>
+<div class="add"><input id="un" placeholder="اسم (اختياري)" style="max-width:190px;min-width:140px"><input id="ui" placeholder="الصق لينك فيديو أو قائمة تشغيل من YouTube (مثلًا من قناة MT محاسبة)"><button id="up">▶ شغّل</button><button class="s" id="us">💾 احفظ في مكتبتي</button></div>
 <div class="tabs" id="tVid"></div><div class="grid" id="gVid"></div>
 <div class="note">قناة كوكب المحاسبة (The Accounting Planet) وقناة Easy Accounting بتشتغل كقوائم تشغيل لكل فيديوهاتهم. فيديوهات IFRS اتأكدت من وجودها بالبحث. ملقتش قناة اسمها "MT محاسبة" بشكل مؤكد، فالصق لينك أي فيديو أو قائمة منها فوق وهتشتغل جوا الموقع وتتحفظ عندك. لو مفيش فيديو بيظهر، يبقى المتصفح أو الاستضافة بتمنع التضمين، والزر الأزرق بيفتحه على YouTube.</div>
 </div></section>
@@ -173,6 +226,16 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);text-al
 <h2>💻 تعلّم البرمجة</h2><p>HTML وCSS وJavaScript، وبعدها Git وGitHub وFirebase.</p>
 <div class="bar"><i id="bDev"></i></div>
 <div class="tabs" id="tDev"></div><div class="grid" id="gDev"></div>
+</div></section>
+
+<section id="sdev"><div class="wrap">
+<h2>🌐 مواقع لتعلم البرمجة</h2><p>أشهر المواقع والمنصات اللي هتفيدك في البرمجة: عربي وإنجليزي، مجاني ومدفوع. اختار القسم من الأزرار.</p>
+<div class="tabs" id="tSd"></div><div class="grid" id="gSd"></div>
+</div></section>
+
+<section id="sacc"><div class="wrap">
+<h2>🏦 مواقع لتعلم المحاسبة</h2><p>مواقع تعليم ومعايير ومهنية وإكسيل وبرامج محاسبية، بما فيها اللي تفيد المحاسب في السعودية.</p>
+<div class="tabs" id="tSa"></div><div class="grid" id="gSa"></div>
 </div></section>
 
 <footer>اتعلم شوية كل يوم. الاستمرار أهم من السرعة. ✨</footer>
@@ -258,22 +321,22 @@ const V=[
 {k:"IFRS",t:"نصيحة لمن يريد تعلم IFRS",d:"خطوات إرشادية للبدء.",e:"v:Bdr35p0083E"},
 {k:"مبتدئ",t:"قناة Easy Accounting (محاسبة وIFRS)",d:"شرح مبسط للمحاسبة وIFRS والضرائب.",e:"list:UUIDRhTTbFy41-5-cNgm6jKA"}
 ];
-st.mine=st.mine||[];
+st.mine=st.mine||[];st.vren=st.vren||{};
 const eu=e=>e.startsWith("list:")?"https://www.youtube.com/embed/videoseries?playsinline=1&list="+e.slice(5):"https://www.youtube.com/embed/"+e.slice(2)+"?playsinline=1";
 const ou=e=>e.startsWith("list:")?"https://www.youtube.com/playlist?list="+e.slice(5):"https://www.youtube.com/watch?v="+e.slice(2);
 function parse(s){s=s.trim();try{const u=new URL(s);const l=u.searchParams.get("list"),v=u.searchParams.get("v");if(v&&/^[\w-]{11}$/.test(v))return "v:"+v;if(l&&/^[\w-]+$/.test(l))return "list:"+l;if(u.hostname==="youtu.be"){const i=u.pathname.slice(1,12);if(/^[\w-]{11}$/.test(i))return "v:"+i}const m=u.pathname.match(/\/(?:embed|shorts)\/([\w-]{11})/);if(m)return "v:"+m[1]}catch(e){}return null}
 function play(e,t){document.getElementById("fr").innerHTML='<iframe src="'+eu(e)+'" title="'+esc(t||"فيديو")+'" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';document.getElementById("pt").textContent=t||"فيديو";const o=document.getElementById("po");o.href=ou(e);o.hidden=false;document.getElementById("vid").scrollIntoView({behavior:"smooth"})}
 function rVid(){
- const D=[...V,...st.mine.map(x=>({k:"مكتبتي",t:x.t,d:"محفوظ عندك",e:x.e}))];
- const ks=["الكل",...new Set(D.map(x=>x.k))];st.f.vid=st.f.vid||"الكل";
+ const D=[...V,...st.mine.map(x=>({k:"مكتبتي",t:x.t,d:"محفوظ عندك",e:x.e,m:1}))];
+ D.forEach(x=>{if(st.vren[x.e])x.t=st.vren[x.e]});const ks=["الكل",...new Set(D.map(x=>x.k))];st.f.vid=st.f.vid||"الكل";
  document.getElementById("tVid").innerHTML=ks.map(k=>'<button class="tab '+(k===st.f.vid?"on":"")+'" data-k="'+esc(k)+'">'+esc(k)+'</button>').join("");
  document.getElementById("tVid").onclick=ev=>{const k=ev.target.dataset.k;if(!k)return;st.f.vid=k;save();rVid()};
  const L=D.filter(x=>st.f.vid==="الكل"||x.k===st.f.vid);
- document.getElementById("gVid").innerHTML=L.map(x=>'<div class="c"><div class="tags"><span class="tag">'+esc(x.k)+'</span><span class="tag free">مجاني</span></div><h4>'+esc(x.t)+'</h4><p>'+esc(x.d)+'</p><div class="row"><button class="pbtn" data-e="'+esc(x.e)+'" data-t="'+esc(x.t)+'">▶ شغّل هنا</button><a class="go" href="'+ou(x.e)+'" target="_blank" rel="noopener">YouTube ↗</a></div></div>').join("");
+ document.getElementById("gVid").innerHTML=L.map(x=>'<div class="c vc">'+(x.m?'<button class="xb" data-vdel="'+esc(x.e)+'" title="حذف">✕</button>':'')+'<button class="eb" data-ven="'+esc(x.e)+'" title="تعديل الاسم">✏</button><div class="tags"><span class="tag">'+esc(x.k)+'</span><span class="tag free">مجاني</span></div><h4>'+esc(x.t)+'</h4><p>'+esc(x.d)+'</p><div class="row"><button class="pbtn" data-e="'+esc(x.e)+'" data-t="'+esc(x.t)+'">▶ شغّل هنا</button><a class="go" href="'+ou(x.e)+'" target="_blank" rel="noopener">YouTube ↗</a></div></div>').join("");
  document.getElementById("gVid").onclick=ev=>{const b=ev.target.closest("[data-e]");if(b)play(b.dataset.e,b.dataset.t)};
 }
 document.getElementById("up").onclick=()=>{const e=parse(document.getElementById("ui").value);e?play(e,"فيديو من لينكك"):alert&&0;if(!e)document.getElementById("pt").textContent="اللينك مش مفهوم، الصق لينك YouTube صحيح"};
-document.getElementById("us").onclick=()=>{const e=parse(document.getElementById("ui").value);if(!e){document.getElementById("pt").textContent="اللينك مش مفهوم، الصق لينك YouTube صحيح";return}const n="محفوظ "+(st.mine.length+1);if(!st.mine.some(x=>x.e===e))st.mine.push({e:e,t:n});save();rVid();document.getElementById("ui").value=""};
+document.getElementById("us").onclick=()=>{const e=parse(document.getElementById("ui").value);if(!e){document.getElementById("pt").textContent="اللينك مش مفهوم، الصق لينك YouTube صحيح";return}const n=document.getElementById("un").value.trim()||"محفوظ "+(st.mine.length+1);if(!st.mine.some(x=>x.e===e))st.mine.push({e:e,t:n});save();rVid();document.getElementById("ui").value="";document.getElementById("un").value=""};
 play=function(e,t){document.getElementById("mf").innerHTML='<iframe src="'+eu(e)+'" title="'+esc(t||"فيديو")+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';document.getElementById("mt").textContent=t||"";document.getElementById("mo").href=ou(e);document.getElementById("md").hidden=false};
 const cl=()=>{document.getElementById("md").hidden=true;document.getElementById("mf").innerHTML=""};
 document.getElementById("mx").onclick=cl;
@@ -324,13 +387,13 @@ function yH(){
  const ypp=$("yp");if(ypp)ypp.innerHTML="";rdy=false;playing=null;
  const el=$("yh");$("yv").hidden=true;el.hidden=false;
  let cf=st.f.yc||"الكل",sf=st.f.ycl||"الكل";if(!CATI[cf])cf="الكل";
- const all=cf==="الكل"?[]:AC().filter(c=>c.cat===cf),subs=cf==="الكل"?[]:subList(cf);
+ const all=cf==="الكل"?AC():AC().filter(c=>c.cat===cf),subs=cf==="الكل"?[]:subList(cf);
  if(sf!=="الكل"&&sf!=="*"&&!subs.includes(sf))sf="الكل";
  const ic=k=>((SUBS[cf]||[]).find(x=>x[0]===k)||["","📁"])[1];
- let h=cf==="الكل"?"":'<div class="crumb"><button class="tab" data-yc="الكل|الكل">الكورسات</button><span>›</span><button class="tab '+(sf==="الكل"?"on":"")+'" data-yc="'+cf+'|الكل">'+CATI[cf][0]+" "+CATI[cf][1]+'</button>'+(sf!=="الكل"?'<span>›</span><button class="tab on">'+(sf==="*"?"الكل":esc(sf))+'</button>':"")+'</div>';
- if(cf==="الكل")h+='<div class="subs big">'+["برمجة","محاسبة"].map((k,i)=>'<button class="tl" style="--d:'+i*80+'ms" data-yc="'+k+'|الكل"><b>'+CATI[k][0]+'</b><h3>'+CATI[k][1]+'</h3><p>'+AC().filter(c=>c.cat===k).length+' كورس</p></button>').join("")+'</div>';
- else if(sf==="الكل")h+='<div class="subs">'+subs.map((k,i)=>'<button class="tl" style="--d:'+i*60+'ms" data-yc="'+cf+'|'+esc(k)+'"><b>'+ic(k)+'</b><h3>'+esc(k)+'</h3><p>'+all.filter(c=>subOf(c)===k).length+' كورس</p></button>').join("")+'<button class="tl" style="--d:'+subs.length*60+'ms" data-yc="'+cf+'|*"><b>📚</b><h3>عرض الكل</h3><p>'+all.length+' كورس</p></button></div>';
- else{const L=all.filter(c=>sf==="*"||subOf(c)===sf);h+='<div class="grid">'+(L.length?L.map(card).join(""):'<p class="mute">مفيش كورسات هنا. أضف كورس من تحت.</p>')+'</div>'}
+ if(sf==="*")sf="الكل";
+ let h="";
+  {const L=all.filter(c=>sf==="الكل"||subOf(c)===sf);
+   h+='<div class="tabs fl"><button class="tab sm '+(cf==="الكل"?"on":"")+'" data-yc="الكل|الكل">📚 الكل ('+AC().length+')</button>'+Object.keys(CATI).map(k=>'<button class="tab sm '+(cf===k?"on":"")+'" data-yc="'+k+'|الكل">'+CATI[k][0]+' '+CATI[k][1]+'</button>').join("")+'</div>'+(cf==="الكل"?"":'<div class="tabs fl"><button class="tab sm '+(sf==="الكل"?"on":"")+'" data-yc="'+cf+'|الكل">الكل ('+all.length+')</button>'+subs.map(k=>'<button class="tab sm '+(sf===k?"on":"")+'" data-yc="'+cf+'|'+esc(k)+'">'+ic(k)+' '+esc(k)+'</button>').join("")+'</div>')+'<div class="grid">'+(L.length?L.map(card).join(""):'<p class="mute">مفيش كورسات هنا. أضف كورس من تحت.</p>')+'</div>'}
  const hn=Object.keys(st.yc.hid).length;
  h+='<div class="note"><b>➕ أضف كورس من يوتيوب</b><div class="fm"><input id="nt" placeholder="اسم الكورس"><input id="nl" placeholder="لينك قائمة التشغيل"><input id="nn" type="number" min="1" placeholder="عدد الدروس (اختياري)"><select id="nc"><option>برمجة</option><option>محاسبة</option></select><select id="ns"></select><button class="pbtn" id="na">أضف</button></div><span id="nm"></span></div>'+(hn?'<p><button class="tab" data-restore="1">↺ استرجاع الكورسات المحذوفة ('+hn+')</button></p>':"");
  el.innerHTML=h;
@@ -347,6 +410,8 @@ function edit(id){const c=AC().find(x=>x.id===id);eid=id;eimg=undefined;
  const fs=()=>{$("esub").innerHTML=opts(subList($("ecat").value),$("ecat").value===c.cat?subOf(c):"")};fs();$("ecat").onchange=()=>{fs();prevE()};prevE();$("pm").hidden=false}
 function saveE(){const ov=st.yc.ov[eid]=st.yc.ov[eid]||{},nm=$("enm").value.trim();if(nm)ov.t=nm;ov.cat=$("ecat").value;ov.sub=$("esub").value;if(eimg!==undefined){if(eimg)ov.img=eimg;else ov.img=""}save();$("pm").hidden=true;toast("💾 اتحفظ التعديل");yH()}
 function readImg(f,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const w=640,h=360,cv=document.createElement("canvas");cv.width=w;cv.height=h;const x=cv.getContext("2d"),sc=Math.max(w/im.width,h/im.height),dw=im.width*sc,dh=im.height*sc;x.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh);cb(cv.toDataURL("image/jpeg",.8))};im.src=r.result};r.readAsDataURL(f)}
+function vEdit(e){const x=[...V,...st.mine.map(m=>({t:m.t,e:m.e}))].find(y=>y.e===e)||{t:""};$("pmb").innerHTML='<h3>✏ تعديل اسم الفيديو</h3><input class="in" id="vnm" value="'+esc(st.vren[e]||x.t)+'"><div class="fm"><button class="pbtn" data-vsv="'+esc(e)+'">💾 حفظ</button><button class="mx" data-cl="pm">إلغاء</button></div>';$("pm").hidden=false}
+function vAsk(e){$("pmb").innerHTML='<h3>🗑 حذف من مكتبتي</h3><p class="mute">تحذف الفيديو ده من مكتبتك؟</p><div class="fm"><button class="pbtn" style="background:#ef4444;color:#fff" data-vdok="'+esc(e)+'">أيوه، احذف</button><button class="mx" data-cl="pm">لأ</button></div>';$("pm").hidden=false}
 document.addEventListener("change",ev=>{const t=ev.target;if(t.id==="efile"&&t.files[0])readImg(t.files[0],u=>{eimg=u;prevE()})});
 const TH=.7;
 let pend=-1,rdy=false,playing=null,tgt=-1,tgtT=0,pst=-1,lastT=-1,lastIdx=-1,lastUi=0;
@@ -392,12 +457,16 @@ function confetti(){const cv=$("cf"),x=cv.getContext("2d");cv.width=innerWidth;c
 function celebrate(c){st.yc.ok[c.id]=1;save();yL();
  $("celb").innerHTML='<div class="trophy">🏆</div><h2>مبروك! خلصت الكورس</h2><p class="mute">'+esc(c.t)+'</p><input id="cname" placeholder="اسمك على الشهادة" value="'+esc(st.yc.name||"")+'"><div class="fm" style="justify-content:center"><button class="pbtn" id="cgo">🎓 اطلع شهادتي</button><button class="mx" data-cl="cel">بعدين</button></div>';
  $("cel").hidden=false;confetti()}
-function cert(nm){const c=AC().find(x=>x.id===cc);st.yc.name=(nm!==undefined?nm:($("yname")||{value:st.yc.name||""}).value).trim();save();const cv=document.createElement("canvas");cv.width=1200;cv.height=800;const x=cv.getContext("2d");x.fillStyle="#06090f";x.fillRect(0,0,1200,800);x.strokeStyle="#2ec4f1";x.lineWidth=6;x.strokeRect(30,30,1140,740);x.strokeStyle="#1b2a40";x.lineWidth=2;x.strokeRect(50,50,1100,700);x.direction="rtl";x.textAlign="center";x.fillStyle="#2ec4f1";x.font="700 64px Cairo,Tahoma,Arial";x.fillText("شهادة إتمام كورس",600,190);x.fillStyle="#8aa0ba";x.font="32px Cairo,Tahoma,Arial";x.fillText("تشهد منصة مركز التعلم بأن",600,290);x.fillStyle="#e8f1fb";x.font="700 70px Cairo,Tahoma,Arial";x.fillText(st.yc.name||"المتعلم المجتهد",600,400);x.fillStyle="#8aa0ba";x.font="32px Cairo,Tahoma,Arial";x.fillText("قد أتم بنجاح كورس",600,490);x.fillStyle="#7be0ff";x.font="700 48px Cairo,Tahoma,Arial";x.fillText(c.t,600,570);x.fillStyle="#8aa0ba";x.font="28px Cairo,Tahoma,Arial";x.fillText(new Date().toLocaleDateString("ar-EG")+" • "+LT(c).length+" درس",600,680);const u=cv.toDataURL("image/png");document.getElementById("ci").src=u;document.getElementById("cd").href=u;document.getElementById("cm").hidden=false}
+function cert(nm){const c=AC().find(x=>x.id===cc);st.yc.name=(nm!==undefined?nm:($("yname")||{value:st.yc.name||""}).value).trim();save();const cv=document.createElement("canvas");cv.width=1200;cv.height=800;const x=cv.getContext("2d");x.fillStyle="#06090f";x.fillRect(0,0,1200,800);x.strokeStyle="#2ec4f1";x.lineWidth=6;x.strokeRect(30,30,1140,740);x.strokeStyle="#1b2a40";x.lineWidth=2;x.strokeRect(50,50,1100,700);x.direction="rtl";x.textAlign="center";x.fillStyle="#2ec4f1";x.font="700 64px Cairo,Tahoma,Arial";x.fillText("شهادة إتمام كورس",600,190);x.fillStyle="#8aa0ba";x.font="32px Cairo,Tahoma,Arial";x.fillText("تشهد منصة ABDO ACADEMY بأن",600,290);x.fillStyle="#e8f1fb";x.font="700 70px Cairo,Tahoma,Arial";x.fillText(st.yc.name||"المتعلم المجتهد",600,400);x.fillStyle="#8aa0ba";x.font="32px Cairo,Tahoma,Arial";x.fillText("قد أتم بنجاح كورس",600,490);x.fillStyle="#7be0ff";x.font="700 48px Cairo,Tahoma,Arial";x.fillText(c.t,600,570);x.fillStyle="#8aa0ba";x.font="28px Cairo,Tahoma,Arial";x.fillText(new Date().toLocaleDateString("ar-EG")+" • "+LT(c).length+" درس",600,680);const u=cv.toDataURL("image/png");document.getElementById("ci").src=u;document.getElementById("cd").href=u;document.getElementById("cm").hidden=false}
 document.getElementById("cx").onclick=()=>{document.getElementById("cm").hidden=true};
 
 document.addEventListener("click",ev=>{const t=ev.target;let a;
  if(t.classList&&t.classList.contains("ov")&&t.id!=="cel"){t.hidden=true;return}
  if(a=t.closest("[data-cl]"))$(a.dataset.cl).hidden=true;
+ else if(a=t.closest("[data-ven]"))vEdit(a.dataset.ven);
+ else if(a=t.closest("[data-vdel]"))vAsk(a.dataset.vdel);
+ else if(a=t.closest("[data-vsv]")){const e=a.dataset.vsv,n=$("vnm").value.trim();if(n)st.vren[e]=n;else delete st.vren[e];save();$("pm").hidden=true;rVid();toast("💾 اتحفظ الاسم")}
+ else if(a=t.closest("[data-vdok]")){const e=a.dataset.vdok;st.mine=st.mine.filter(m=>m.e!==e);delete st.vren[e];save();$("pm").hidden=true;rVid();toast("🗑 اتحذف الفيديو")}
  else if(a=t.closest("[data-del]"))askDel(a.dataset.del);
  else if(a=t.closest("[data-delok]")){wipe(a.dataset.delok);$("pm").hidden=true;toast("🗑 اتحذف الكورس");yH()}
  else if(a=t.closest("[data-edit]"))edit(a.dataset.edit);
@@ -417,7 +486,18 @@ document.addEventListener("keydown",ev=>{if(ev.key==="Escape")document.querySele
 yH();
 rVid();
 all();
-function route(){const h=location.hash.slice(1);document.body.dataset.v=["acc","dev","yt","vid"].includes(h)?h:"home";window.scrollTo(0,0)}
+(function(){const f=document.querySelector(".bgfx");for(let i=0;i<60;i++){const e=document.createElement("span"),g=i%9===0;e.className="sr"+(g?" g":"");if(g){e.textContent="✦";e.style.fontSize=(10+Math.random()*9)+"px"}else{const z=1.5+Math.random()*2.5;e.style.width=e.style.height=z+"px"}e.style.left=(Math.random()*98)+"%";e.style.top=(Math.random()*96)+"%";e.style.animationDuration=(2.5+Math.random()*4)+"s";e.style.animationDelay="-"+(Math.random()*6)+"s";f.appendChild(e)}})();
+const SD=[["عربي", "Elzero Web School", "https://elzero.org", "أشهر منصة عربية لتعلم البرمجة وتطوير الويب (HTML وCSS وJS وغيرها).", 1, 1], ["عربي", "إدراك Edraak", "https://www.edraak.org", "كورسات مجانية بالعربي، دوّر فيها على البرمجة والويب.", 1, 1], ["عربي", "رواق Rwaq", "https://www.rwaq.org", "منصة عربية فيها كورسات في البرمجة والتقنية.", 1, 2], ["عربي", "المدرسة Almadrasa", "https://almadrasa.org", "دروس فيديو عربية مجانية في مواد كتير منها الحاسب.", 1, 1], ["عربي", "أكاديمية حسوب", "https://academy.hsoub.com", "مقالات ودورات عربية في البرمجة وتطوير الويب.", 1, 2], ["عربي", "مهارة Maharah", "https://maharah.net", "كورسات عربية بالفيديو في التقنية والبرمجة.", 1, 2], ["تعلم تفاعلي", "freeCodeCamp", "https://www.freecodecamp.org", "منهج كامل مجاني للويب والبيانات مع تمارين ومشاريع.", 0, 1], ["تعلم تفاعلي", "The Odin Project", "https://www.theodinproject.com", "مسار مجاني لتعلم تطوير الويب Full Stack بالمشاريع.", 0, 1], ["تعلم تفاعلي", "Codecademy", "https://www.codecademy.com", "دروس تفاعلية في المتصفح للغات كتير.", 0, 2], ["تعلم تفاعلي", "Scrimba", "https://scrimba.com", "كورسات ويب تفاعلية تقدر تعدّل الكود جوا الفيديو.", 0, 2], ["تعلم تفاعلي", "SoloLearn", "https://www.sololearn.com", "دروس قصيرة وتطبيق موبايل مناسب للمبتدئين.", 0, 2], ["تعلم تفاعلي", "Khan Academy – Computing", "https://www.khanacademy.org/computing", "أساسيات البرمجة وHTML وCSS وJS بشكل مبسط ومجاني.", 0, 1], ["تعلم تفاعلي", "Kaggle Learn", "https://www.kaggle.com/learn", "كورسات قصيرة مجانية في Python وتحليل البيانات.", 0, 1], ["توثيق ومراجع", "MDN Web Docs", "https://developer.mozilla.org", "المرجع الأهم لـ HTML وCSS وJavaScript.", 0, 1], ["توثيق ومراجع", "W3Schools", "https://www.w3schools.com", "شروحات سريعة وأمثلة تجربها مباشرة.", 0, 1], ["توثيق ومراجع", "javascript.info", "https://javascript.info", "شرح JavaScript الحديث بالتفصيل من الصفر.", 0, 1], ["توثيق ومراجع", "web.dev Learn", "https://web.dev/learn", "كورسات من Google عن CSS وHTML وأداء الويب.", 0, 1], ["توثيق ومراجع", "Node.js Learn", "https://nodejs.org/en/learn", "المدخل الرسمي لتعلم Node.js.", 0, 1], ["توثيق ومراجع", "Git Documentation", "https://git-scm.com/doc", "التوثيق الرسمي لـ Git مع كتاب Pro Git المجاني.", 0, 1], ["توثيق ومراجع", "GitHub Skills", "https://skills.github.com", "تمارين عملية على GitHub جوا مستودعاتك.", 0, 1], ["توثيق ومراجع", "Firebase Docs", "https://firebase.google.com/docs", "توثيق Firebase: Auth وDatabase وHosting.", 0, 1], ["توثيق ومراجع", "roadmap.sh", "https://roadmap.sh", "خرائط طريق واضحة لكل مجال برمجة.", 0, 1], ["توثيق ومراجع", "GeeksforGeeks", "https://www.geeksforgeeks.org", "شروحات في البرمجة والخوارزميات وهياكل البيانات.", 0, 1], ["توثيق ومراجع", "Programiz", "https://www.programiz.com", "شروحات مبسطة لـ Python وC وJava وغيرها.", 0, 1], ["كورسات جامعية", "CS50 – Harvard", "https://cs50.harvard.edu/x", "أشهر كورس مقدمة في علوم الحاسب، مجاني.", 0, 1], ["كورسات جامعية", "MIT OpenCourseWare", "https://ocw.mit.edu", "مواد كورسات MIT مجانية، منها علوم الحاسب.", 0, 1], ["كورسات جامعية", "Coursera", "https://www.coursera.org", "كورسات من جامعات وشركات، التدقيق مجاني في أغلبها.", 0, 2], ["كورسات جامعية", "edX", "https://www.edx.org", "كورسات جامعية، تقدر تدقق فيها مجانًا.", 0, 2], ["كورسات جامعية", "Udacity", "https://www.udacity.com", "مسارات Nanodegree وكورسات مجانية مختارة.", 0, 2], ["كورسات جامعية", "Udemy", "https://www.udemy.com", "كورسات كتير بالعربي والإنجليزي، راجع السعر قبل التسجيل.", 1, 2], ["تمارين وتحديات", "LeetCode", "https://leetcode.com", "مسائل برمجية للتدريب وحل المشكلات.", 0, 2], ["تمارين وتحديات", "HackerRank", "https://www.hackerrank.com", "تمارين لغات وخوارزميات مع شهادات مهارة.", 0, 2], ["تمارين وتحديات", "Codewars", "https://www.codewars.com", "تحديات قصيرة (Kata) لتقوية اللغة.", 0, 1], ["تمارين وتحديات", "Exercism", "https://exercism.org", "تمارين في لغات كتير مع مراجعة من مرشدين.", 0, 1], ["تمارين وتحديات", "Frontend Mentor", "https://www.frontendmentor.io", "مشاريع تصميم جاهزة تبنيها بـ HTML وCSS وJS.", 0, 2], ["تمارين وتحديات", "CSS Battle", "https://cssbattle.dev", "ألعاب لتقليد تصاميم بـ CSS بأقل كود.", 0, 1], ["تمارين وتحديات", "JavaScript30", "https://javascript30.com", "30 مشروع JavaScript صغير في 30 يوم.", 0, 1], ["أدوات تجربة", "CodePen", "https://codepen.io", "جرّب HTML وCSS وJS في المتصفح وشارك شغلك.", 0, 1], ["أدوات تجربة", "Replit", "https://replit.com", "بيئة برمجة أونلاين لمعظم اللغات.", 0, 2], ["أدوات تجربة", "StackBlitz", "https://stackblitz.com", "بيئة تطوير ويب كاملة في المتصفح.", 0, 1], ["أدوات تجربة", "GitHub", "https://github.com", "استضافة الكود وبناء ملف أعمالك.", 0, 1]],SA=[["عربي", "معارف m3aarf", "https://www.m3aarf.com", "كورسات عربية مجانية بشهادات، فيها محاسبة مالية ومعايير.", 1, 1], ["عربي", "Terra Courses", "https://teracourses.com/ar", "بتجمّع أفضل كورسات يوتيوب العربية للمحاسبة وإكسيل وSAP.", 1, 1], ["عربي", "إدراك Edraak", "https://www.edraak.org", "كورسات مجانية بالعربي، دوّر فيها على المحاسبة والمالية.", 1, 1], ["عربي", "رواق Rwaq", "https://www.rwaq.org", "كورسات عربية في المحاسبة والإدارة المالية.", 1, 2], ["معايير ومهنية", "SOCPA – الهيئة السعودية للمراجعين والمحاسبين", "https://socpa.org.sa", "المعايير والزمالة السعودية وأخبار المهنة في السعودية.", 1, 1], ["معايير ومهنية", "ZATCA – الزكاة والضريبة والجمارك", "https://zatca.gov.sa", "أدلة ولوائح الزكاة وضريبة القيمة المضافة والفوترة الإلكترونية.", 1, 1], ["معايير ومهنية", "IFRS Foundation", "https://www.ifrs.org", "المصدر الرسمي لمعايير IFRS الدولية.", 0, 1], ["معايير ومهنية", "IFAC", "https://www.ifac.org", "الاتحاد الدولي للمحاسبين ومعايير التدقيق والأخلاقيات.", 0, 1], ["معايير ومهنية", "ACCA", "https://www.accaglobal.com", "شهادة المحاسب القانوني المعتمد، مع مواد وتعليمات الامتحانات.", 0, 2], ["معايير ومهنية", "AICPA & CIMA", "https://www.aicpa-cima.com", "منظمة CPA الأمريكية وCGMA.", 0, 2], ["معايير ومهنية", "IMA – CMA", "https://www.imanet.org", "شهادة المحاسب الإداري المعتمد CMA.", 0, 2], ["معايير ومهنية", "IIA – CIA", "https://www.theiia.org", "شهادة المراجع الداخلي المعتمد CIA.", 0, 2], ["تعلم وتبسيط", "AccountingCoach", "https://www.accountingcoach.com", "شرح مبسط للمحاسبة مع اختبارات وتمارين.", 0, 2], ["تعلم وتبسيط", "Khan Academy – Economics & Finance", "https://www.khanacademy.org/economics-finance-domain", "دروس مجانية في المالية والمحاسبة الأساسية.", 0, 1], ["تعلم وتبسيط", "Investopedia", "https://www.investopedia.com", "قاموس ومقالات مالية ومحاسبية بلغة بسيطة.", 0, 1], ["تعلم وتبسيط", "Corporate Finance Institute", "https://corporatefinanceinstitute.com", "موارد ونماذج في القوائم المالية والتحليل المالي.", 0, 2], ["تعلم وتبسيط", "AccountingTools", "https://www.accountingtools.com", "مقالات ومرجع شامل لمفاهيم المحاسبة.", 0, 1], ["تعلم وتبسيط", "OpenTuition", "https://opentuition.com", "محاضرات ومواد مجانية لامتحانات ACCA.", 0, 1], ["تعلم وتبسيط", "Wall Street Prep", "https://www.wallstreetprep.com", "نمذجة مالية وتحليل قوائم، فيه محتوى مجاني.", 0, 2], ["تعلم وتبسيط", "Alison", "https://alison.com", "كورسات مجانية قصيرة في المحاسبة ومسك الدفاتر.", 0, 1], ["تعلم وتبسيط", "Coursera", "https://www.coursera.org", "كورسات محاسبة ومالية من جامعات، التدقيق مجاني في أغلبها.", 0, 2], ["تعلم وتبسيط", "edX", "https://www.edx.org", "كورسات جامعية في المحاسبة والمالية.", 0, 2], ["تعلم وتبسيط", "Udemy", "https://www.udemy.com", "كورسات محاسبة عربي وإنجليزي، راجع السعر.", 1, 2], ["إكسيل وبرامج", "ExcelJet", "https://exceljet.net", "شرح الدوال والصيغ بأمثلة واضحة.", 0, 1], ["إكسيل وبرامج", "Chandoo", "https://chandoo.org", "إكسيل متقدم ولوحات بيانات وتقارير.", 0, 1], ["إكسيل وبرامج", "Microsoft Excel Support", "https://support.microsoft.com/excel", "الدعم والتدريب الرسمي من مايكروسوفت.", 0, 1], ["إكسيل وبرامج", "Odoo eLearning", "https://www.odoo.com/slides", "دروس رسمية عن Odoo ومحاسبته.", 0, 1], ["إكسيل وبرامج", "QuickBooks Learn", "https://quickbooks.intuit.com/learn-support", "دروس رسمية لبرنامج QuickBooks.", 0, 1], ["إكسيل وبرامج", "SAP Learning", "https://learning.sap.com", "تعلم رسمي لـ SAP ووحداته المالية.", 0, 1], ["إكسيل وبرامج", "قيود Qoyod", "https://www.qoyod.com", "برنامج محاسبي سحابي سعودي بالعربي.", 1, 2], ["إكسيل وبرامج", "دفترة Daftra", "https://www.daftra.com", "برنامج محاسبة وفواتير سحابي بالعربي.", 1, 2]];
+function rSites(data,key,tabs,grid){
+ const ks=["الكل",...new Set(data.map(x=>x[0]))],cur=ks.includes(st.f[key])?st.f[key]:"الكل";
+ document.getElementById(tabs).innerHTML=ks.map(k=>'<button class="tab '+(k===cur?"on":"")+'" data-k="'+esc(k)+'">'+esc(k)+(k==="الكل"?" ("+data.length+")":"")+'</button>').join("");
+ document.getElementById(tabs).onclick=e=>{const k=e.target.dataset.k;if(!k)return;st.f[key]=k;save();rSites(data,key,tabs,grid)};
+ const FT=["","مجاني","مجاني + مدفوع"];
+ document.getElementById(grid).innerHTML=data.filter(x=>cur==="الكل"||x[0]===cur).map((x,i)=>{let h="";try{h=new URL(x[2]).hostname.replace(/^www\./,"")}catch(e){}
+  return '<a class="c site" href="'+esc(x[2])+'" target="_blank" rel="noopener" style="--d:'+Math.min(i,12)*40+'ms"><div class="tags"><span class="tag">'+esc(x[0])+'</span>'+(x[4]?'<span class="tag">عربي</span>':'')+'<span class="tag'+(x[5]===1?' free':'')+'">'+FT[x[5]]+'</span></div><h4>'+esc(x[1])+'</h4><p>'+esc(x[3])+'</p><div class="host">'+esc(h)+'</div><div class="row"><span class="go">افتح الموقع ↗</span></div></a>'}).join("");
+}
+rSites(SD,"sd","tSd","gSd");rSites(SA,"sa","tSa","gSa");
+function route(){const h=location.hash.slice(1);document.body.dataset.v=["acc","dev","yt","vid","home","sdev","sacc"].includes(h)?h:"yt";window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);route();
 document.querySelectorAll(".ddm a[data-go]").forEach(a=>a.addEventListener("click",()=>{const sec=a.getAttribute("href")==="#acc"?["acc","tAcc","gAcc","bAcc"]:["dev","tDev","gDev","bDev"];st.f[sec[0]]=a.dataset.go;save();all()}));
 </script>
